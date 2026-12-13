@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Rover path replay</title>
+<style>
+body{font:15px system-ui;background:#111923;color:#eef3f8;max-width:1180px;margin:24px auto;padding:0 20px}
+h1{margin:0 0 6px}p{line-height:1.5;margin:6px 0}.muted{color:#acb9c8}
+button,select{font:inherit;padding:6px 10px;margin:4px 6px 4px 0;background:#223142;color:#eef3f8;border:1px solid #3a4d63;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0}
+#time{flex:1;min-width:220px}
+.main{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+canvas{width:100%;max-width:640px;background:#ddd;border-radius:8px}
+.side{flex:1;min-width:300px}
+.frames{display:flex;flex-wrap:wrap;gap:14px}
+.frame{width:288px}.frame h3{font-size:14px;margin:0 0 4px;color:#cfd9e4}
+.pic{position:relative;width:288px;height:288px;background:#000;border-radius:6px;overflow:hidden}
+.pic img{width:100%;height:100%;image-rendering:pixelated;display:block}
+.mask{position:absolute;border:2px dashed #39d0ff;box-sizing:border-box;pointer-events:none}
+.legend{height:10px;border-radius:3px;margin-top:4px;background:linear-gradient(90deg,#000004,#3b0f70,#8c2981,#de4968,#fe9f6d,#fcfdbf)}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:#acb9c8}
+table{border-collapse:collapse;margin-top:12px;width:100%;max-width:600px}td{padding:3px 8px;border-bottom:1px solid #26384b}td:first-child{color:#acb9c8;width:44%}
+.warn{background:#5a3b06;border:1px solid #c98a12;color:#ffe2a8;padding:6px 10px;border-radius:6px;margin-top:10px}
+.term{background:#3d1a1a;border:1px solid #b44;color:#ffd0d0;padding:6px 10px;border-radius:6px;margin-top:10px}
+</style>
+<h1>Rover path replay</h1>
+<p class="muted">Top-down terrain map (elevation shaded, rocks dark grey) with what the rover's onboard camera saw at the same step. ←/→ step · Space play/pause.</p>
+<div class="controls">
+<label>Episode <select id="episode"></select></label>
+<button id="play">Play</button>
+<label>Speed <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1× (real time)</option><option value="2">2×</option><option value="4">4×</option></select></label>
+<input id="time" type="range" min="0" value="0"><span id="clock"></span>
+</div>
+<div class="main">
+<canvas id="map" width="640" height="640"></canvas>
+<div class="side">
+<div id="frames" class="frames"></div>
+<div id="notes"></div>
+<table id="info"></table>
+</div>
+</div>
+<p class="muted">Map: green dot start · grey line full path · blue line path so far · red arrow rover heading · translucent wedge camera field of view out to the policy's depth range · yellow star goal (its arrow is the required final heading). The last episode may be incomplete when evaluation stopped.</p>
+<script>
+const data=__TRAJECTORY_DATA__, camera=__CAMERA_DATA__, stepDt=__STEP_DT__;
+const $=q=>document.querySelector(q);
+const sel=$('#episode'),slider=$('#time'),canvas=$('#map'),ctx=canvas.getContext('2d');
+let image=new Image(),timer=null;
+const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const fmt=(v,d=2)=>v===null||v===undefined?'—':(+v).toFixed(d);
+data.forEach((e,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${e.episode}: ${e.outcome} (${e.points.length} steps)`;sel.append(o)});
+
+function frameBox(title,src,withMask,legend){
+  let mask='';
+  if(withMask&&camera&&camera.own_body_mask&&camera.resolution){
+    const [r0,r1,c0,c1]=camera.own_body_mask,[H,W]=camera.resolution;
+    mask=`<div class="mask" title="Own-body mask: constant in the policy input" style="top:${100*r0/H}%;height:${100*(r1-r0)/H}%;left:${100*c0/W}%;width:${100*(c1-c0)/W}%"></div>`;
+  }
+  const leg=legend?`<div class="legend"></div><div class="ticks"><span>0 m (near)</span><span>${camera.depth_range_m} m / no hit</span></div>`:'';
+  return `<div class="frame"><h3>${title}</h3><div class="pic"><img src="${src}" alt="${title}">${mask}</div>${leg}</div>`;
+}
+
+function drawMap(e,k){
+  const b=e.bounds,scale=580/(b[2]-b[0]),X=x=>30+(x-b[0])*scale,Y=y=>610-(y-b[1])*scale;
+  ctx.fillStyle='#e6e8eb';ctx.fillRect(0,0,640,640);
+  const r=e.extent;if(image.complete&&image.naturalWidth)ctx.drawImage(image,X(r[0]),Y(r[3]),(r[1]-r[0])*scale,(r[3]-r[2])*scale);
+  ctx.strokeStyle='#ffffff55';ctx.fillStyle='#111';ctx.font='11px system-ui';ctx.lineWidth=1;
+  for(let i=0;i<=5;i++){const x=b[0]+i*(b[2]-b[0])/5,y=b[1]+i*(b[3]-b[1])/5;ctx.beginPath();ctx.moveTo(X(x),30);ctx.lineTo(X(x),610);ctx.moveTo(30,Y(y));ctx.lineTo(610,Y(y));ctx.stroke();ctx.fillText(x.toFixed(1),X(x)-12,628);ctx.fillText(y.toFixed(1),0,Y(y));}
+  ctx.fillText('World X (m)',280,639);ctx.fillText('Y (m)',3,16);
+  const pts=e.points,p=pts[k],s=pts[0];
+  const line=(arr,color,w)=>{ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();arr.forEach((q,i)=>i?ctx.lineTo(X(q[1]),Y(q[2])):ctx.moveTo(X(q[1]),Y(q[2])));ctx.stroke();};
+  line(pts,'#ffffff99',2);line(pts.slice(0,k+1),'#00bfff',3);
+  if(camera){
+    const R=camera.depth_range_m*scale,h=camera.hfov_rad/2;
+    ctx.save();ctx.beginPath();ctx.rect(30,30,580,580);ctx.clip();
+    ctx.fillStyle='#39d0ff33';ctx.strokeStyle='#39d0ffaa';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(p[1]),Y(p[2]));
+    ctx.arc(X(p[1]),Y(p[2]),R,-p[3]-h,-p[3]+h);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.restore();
+  }
+  ctx.fillStyle='#00aa44';ctx.beginPath();ctx.arc(X(s[1]),Y(s[2]),6,0,7);ctx.fill();
+  ctx.fillStyle='#ffd300';ctx.strokeStyle='#111';ctx.lineWidth=1;ctx.beginPath();
+  for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?5:12,x=X(p[4])+rr*Math.cos(a),y=Y(p[5])+rr*Math.sin(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.strokeStyle='#b08c00';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(p[4]),Y(p[5]));ctx.lineTo(X(p[4])+18*Math.cos(-p[6]),Y(p[5])+18*Math.sin(-p[6]));ctx.stroke();
+  ctx.save();ctx.translate(X(p[1]),Y(p[2]));ctx.rotate(-p[3]);ctx.fillStyle='#ef4939';ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-8,-7);ctx.lineTo(-5,0);ctx.lineTo(-8,7);ctx.closePath();ctx.fill();ctx.restore();
+}
+
+function drawSide(e,k){
+  const p=e.points[k],info=(e.info||[])[k]||{},stem=(e.frames||[])[k];
+  if(stem){
+    let html=frameBox(`Depth: ${camera.depth_source}`,`frames/${stem}_depth.png`,true,true);
+    if(camera.has_rgb)html+=frameBox('RGB: same onboard camera',`frames/${stem}_rgb.png`,false,false);
+    $('#frames').innerHTML=html;
+    for(let j=1;j<=6&&k+j<e.frames.length;j++){new Image().src=`frames/${e.frames[k+j]}_depth.png`;if(camera.has_rgb)new Image().src=`frames/${e.frames[k+j]}_rgb.png`;}
+  }else{
+    $('#frames').innerHTML='<p class="muted">No camera frames for this recording. Re-run eval.py with --trajectory-frames.</p>';
+  }
+  let notes='';
+  if(info.stale)notes+='<div class="warn"><b>Stale camera frame.</b> Isaac Lab does not re-render after a reset (num_rerenders_on_reset = 0), so this first image of the episode still shows the previous episode\'s last view. The policy\'s first action used this image.</div>';
+  if(info.terminal)notes+=`<div class="term"><b>Episode ended:</b> ${e.outcome}. Pose and frame captured before the automatic reset.</div>`;
+  $('#notes').innerHTML=notes;
+  const dist=Math.hypot(p[1]-p[4],p[2]-p[5]),headErr=wrap(p[6]-p[3])*180/Math.PI;
+  const rows=[['Step',`${k} / ${e.points.length-1}`],['Episode time',`${fmt(p[0],1)} s`],['Position (x, y)',`${fmt(p[1])}, ${fmt(p[2])} m`],
+    ['Heading',`${fmt(p[3]*180/Math.PI,1)}°`],['Distance to goal',`${fmt(dist)} m`],['Goal heading error',`${fmt(headErr,1)}°`],
+    ['Action applied this step',info.action?info.action.map(a=>fmt(a,3)).join(', '):'— (episode start)'],
+    ['Reward this step',info.reward===null||info.reward===undefined?'—':fmt(info.reward,5)],
+    ['Outcome',e.outcome],['Recorded path',`${fmt(e.path_length_m)} m`]];
+  $('#info').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  $('#clock').textContent=` ${fmt(p[0],1)} s`;
+}
+
+function draw(){const e=data[+sel.value];if(!e)return;const k=+slider.value;drawMap(e,k);drawSide(e,k);}
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='Play';}
+function choose(){stop();const e=data[+sel.value];if(!e)return;slider.max=e.points.length-1;slider.value=0;image=new Image();image.onload=draw;image.src=e.image;draw();}
+function play(){
+  if(timer){stop();return}
+  $('#play').textContent='Pause';
+  timer=setInterval(()=>{if(+slider.value>=+slider.max){stop();return}slider.value=+slider.value+1;draw()},1000*stepDt/+$('#speed').value);
+}
+sel.onchange=choose;slider.oninput=draw;$('#play').onclick=play;$('#speed').onchange=()=>{if(timer){stop();play()}};
+document.addEventListener('keydown',ev=>{
+  if(ev.target.tagName==='SELECT')return;
+  if(ev.key==='ArrowRight'){stop();slider.value=Math.min(+slider.max,+slider.value+1);draw();ev.preventDefault()}
+  else if(ev.key==='ArrowLeft'){stop();slider.value=Math.max(0,+slider.value-1);draw();ev.preventDefault()}
+  else if(ev.key===' '){play();ev.preventDefault()}
+});
+choose();
+</script></html>

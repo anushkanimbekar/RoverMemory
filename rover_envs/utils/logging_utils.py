@@ -80,6 +80,23 @@ def log_setup(experiment_cfg, env_cfg, agent):
     return log_dir
 
 
+def link_to_shared_tensorboard(log_dir, name=None, shared_dir=os.path.join("logs", "tb")):
+    """Link a run into one folder so a single TensorBoard (``--logdir logs/tb``) shows every run.
+
+    The default name is the run folder plus its experiment, e.g. ``Oct27_10-00-00_PPO__ppo_depth_obstacle``.
+    An existing name gets a numeric suffix rather than being replaced. Returns the link path.
+    """
+    experiment = os.path.basename(os.path.dirname(log_dir)).removeprefix("rover_")
+    name = name or f"{os.path.basename(log_dir)}__{experiment}"
+    os.makedirs(shared_dir, exist_ok=True)
+    link, n = os.path.join(shared_dir, name), 2
+    while os.path.lexists(link):
+        link, n = os.path.join(shared_dir, f"{name}_{n}"), n + 1
+    os.symlink(os.path.relpath(log_dir, shared_dir), link)
+    print(f"[INFO] TensorBoard: run linked as {link}")
+    return link
+
+
 def configure_datarecorder(env_cfg, dataset_dir, dataset_name, dataset_type):
     """
     Configure the data recorder for the environment.
