@@ -348,3 +348,14 @@ rover_envs/assets/terrains/debug/__pycache__/*
 *.exr
 /datasets/
 /tmp/
+
+# Local run artefacts
+logs/
+outputs/
+# NVIDIA streaming client traces
+*.etli
+# Generated outputs of the memory study (rebuild with the scripts next to them)
+experiments/figures/fig_*
+teaser_video/build/
+teaser_video/teaser.mp4
+teaser_video/terrain_map.npz

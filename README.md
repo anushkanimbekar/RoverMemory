@@ -6,6 +6,10 @@
 [![Python](https://img.shields.io/badge/python-3.12-blue.svg)](https://docs.python.org/3/whatsnew/3.12.html)
 [![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04%20%7C%2024.04-orange.svg)](https://abmorobotics.github.io/RLRoverLab/installation/installation.html)
 
+> **This branch: memory study.** A depth-only rock-detour task and a controlled comparison of feedforward and
+> recurrent PPO policies (Fall 2026 course project). See [MEMORY_STUDY.md](MEMORY_STUDY.md) for what was added,
+> how to reproduce every result, and the test banks.
+
 ## Introduction
 
 Welcome to RLRoverLab! This project implements Reinforcement Learning (RL) agents using Isaac Sim and [Isaac Lab](https://isaac-sim.github.io/IsaacLab/). Navigation is the currently supported workflow; manipulation remains development scaffolding and is not part of the validated release surface.

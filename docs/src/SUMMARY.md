@@ -7,6 +7,11 @@
   - [Native](<./installation/native.md>)
 - [Quick Start Guide](<./getting_started/quick_start.md>)
 - [Examples](<./examples/examples.md>)
+  - [Depth obstacle avoidance](<./examples/obstacle_avoidance.md>)
+  - [Depth training](<./examples/depth_training.md>)
+  - [Periodic validation](<./examples/periodic_validation.md>)
+  - [Episode metrics](<./examples/episode_metrics.md>)
+  - [Trajectory recording](<./examples/trajectory_recording.md>)
 
 # Tasks
 - [Navigation](<>)
