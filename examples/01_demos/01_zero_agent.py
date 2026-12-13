@@ -53,6 +53,19 @@ def main():
 
     env.reset()
 
+    robot = env.unwrapped.scene["robot"]
+    rover_pos = robot.data.root_pos_w[0].tolist()
+
+    eye = [
+        rover_pos[0] - 4.0,
+        rover_pos[1] - 4.0,
+        rover_pos[2] + 3.0,
+    ]
+
+    target = rover_pos
+
+    env.unwrapped.sim.set_camera_view(eye, target)
+
     action_shape = env.action_space.shape
     step_count = 0
     while simulation_app.is_running() and (args_cli.steps is None or step_count < args_cli.steps):

@@ -44,7 +44,7 @@ from rover_envs.mdp.recorders.recorders_cfg import ReinforcementLearningRecorder
 
 # Default terrain type - can be overridden at runtime
 _DEFAULT_TERRAIN = "mars"
-_TEMPORARY_DEFAULT_LIGHT_TERRAINS = {"mars", "debug"}
+_TEMPORARY_DEFAULT_LIGHT_TERRAINS = {"mars", "mars_nolowrocks", "debug"}
 
 
 def _create_temporary_default_light_cfgs(
@@ -151,7 +151,15 @@ class RoverSceneCfg(InteractiveSceneCfg):
             terrain_name,
             self.terrain_lighting,
         )
+        previous_terrain = self.terrain
         self.terrain = create_terrain_importer_cfg(terrain_config)
+        # Keep task settings (e.g. obstacle-detour pairs) when only the terrain asset changes.
+        if previous_terrain is not None:
+            from rover_envs.envs.navigation.utils.terrains.terrain_importer_cfg import TASK_TERRAIN_FIELDS
+
+            for field in TASK_TERRAIN_FIELDS:
+                if hasattr(previous_terrain, field):
+                    setattr(self.terrain, field, getattr(previous_terrain, field))
 
 
 @configclass

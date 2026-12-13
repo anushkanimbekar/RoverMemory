@@ -51,3 +51,34 @@ def angle_diff(env: ManagerBasedRLEnv, command_name: str) -> torch.Tensor:
     heading_angle_diff = env.command_manager.get_command(command_name)[:, 3]
 
     return heading_angle_diff.unsqueeze(-1)
+
+
+# Pixels of the 64x64 upright mast depth image where the AAU rover's own body can appear:
+# (row_start, row_end, col_start, col_end), end-exclusive. Measured in simulation over 80 parked
+# and turning states (body seen in rows 56-63, cols 22-32; 7-9 pixels per frame), plus a 1-pixel margin.
+OWN_BODY_MASK_64 = (55, 64, 21, 34)
+
+
+def normalized_depth(
+    env: ManagerBasedRLEnv,
+    sensor_cfg: SceneEntityCfg = SceneEntityCfg("tiled_camera"),
+    max_distance: float = 10.0,
+    own_body_mask: tuple[int, int, int, int] | None = None,
+    mask_value: float = 0.0,
+) -> torch.Tensor:
+    """Flatten metric depth to [0, 1], with no-hit pixels mapped to the far limit.
+
+    ``own_body_mask`` overwrites a fixed pixel box with ``mask_value``. Use it when robots are hidden
+    from rendering, so simulation and the real camera both see a constant where the body would be.
+    """
+    depth = env.scene.sensors[sensor_cfg.name].data.output["depth"]
+    depth = torch.nan_to_num(depth, nan=max_distance, posinf=max_distance, neginf=0.0)
+    depth = depth.clamp(0.0, max_distance) / max_distance
+    if own_body_mask is not None:
+        if depth.shape[1:3] != (64, 64):
+            raise ValueError(f"own_body_mask was measured for 64x64 depth images, got {tuple(depth.shape[1:3])}")
+        r0, r1, c0, c1 = own_body_mask
+        depth = depth.clone()
+        depth[:, r0:r1, c0:c1] = mask_value
+    return depth.flatten(start_dim=1)
+

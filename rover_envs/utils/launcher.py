@@ -7,6 +7,7 @@ from argparse import Namespace
 
 _CAMERA_TASK_PREFIXES = (
     "AAURoverEnvCamera",
+    "AAURoverEnvDepth",
     "AAURoverEnvRGBD",
 )
 
@@ -18,7 +19,7 @@ def task_uses_cameras(task_name: str | None) -> bool:
 
 def configure_camera_launcher_args(args: Namespace) -> None:
     """Enable camera extensions for camera tasks and video capture before AppLauncher starts."""
-    if getattr(args, "video", False) or task_uses_cameras(getattr(args, "task", None)):
+    if getattr(args, "video", False) or getattr(args, "stream_port", None) or task_uses_cameras(getattr(args, "task", None)):
         args.enable_cameras = True
 
 

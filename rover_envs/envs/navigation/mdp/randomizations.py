@@ -21,7 +21,13 @@ def reset_root_state_rover(
     # Get the terrain and sample new spawn locations
     terrain: RoverTerrainImporter = env.scene.terrain
     spawn_locations = terrain.get_spawn_locations()
-    spawn_index = torch.randperm(len(spawn_locations), device=env.device)[: len(env_ids)]
+    if getattr(terrain, "validation_mode", False):
+        spawn_index = terrain.validation_pair_ids[env_ids]
+    else:
+        count = getattr(terrain, "training_pair_count", len(spawn_locations))
+        spawn_index = torch.randperm(count, device=env.device)[: len(env_ids)]
+    if getattr(terrain, "obstacle_pairs", None) is not None:
+        terrain.obstacle_pair_indices[env_ids] = spawn_index
     spawn_locations = spawn_locations[spawn_index].clone()
 
     # Add a small z offset to the spawn locations to avoid spawning the rover inside the terrain.
@@ -31,7 +37,8 @@ def reset_root_state_rover(
     # Random yaw about world Z-axis. Isaac Lab 3.0 uses quaternion ordering (x, y, z, w).
     default_root_pose = asset.data.default_root_pose.torch[env_ids].clone()
     default_root_vel = asset.data.default_root_vel.torch[env_ids].clone()
-    angle = torch.rand(len(env_ids), device=env.device) * 2 * torch.pi
+    angle = (terrain.validation_yaws[env_ids] if getattr(terrain, "validation_mode", False)
+             else torch.rand(len(env_ids), device=env.device) * 2 * torch.pi)
     yaw_quat = math_utils.quat_from_euler_xyz(
         torch.zeros_like(angle), torch.zeros_like(angle), angle
     )

@@ -86,12 +86,23 @@ class RoverRGBDRawObservationsCfg:
 
     policy: PolicyCfg = PolicyCfg()
 
+# Mast camera orientation, rolled 180 degrees about the optical axis so RGB/depth are upright.
+UPRIGHT_MAST_CAMERA_ROT = (0.57923, -0.40558, -0.40558, 0.57923)
+# Original upstream orientation (upside-down images). Checkpoints trained before the
+# upright fix, including best_agent_camera_resnet.pt, expect this; see eval --legacy-inputs.
+LEGACY_MAST_CAMERA_ROT = (0.57923, 0.40558, -0.40558, -0.57923)
+
+
 @configclass
 class RoverCameraSceneCfg(RoverSceneCfg):
 
     tiled_camera: TiledCameraCfg = TiledCameraCfg(
         prim_path="{ENV_REGEX_NS}/Robot/Body/Camera",
-        offset=TiledCameraCfg.OffsetCfg(pos=(-0.151, 0, 0.73428), rot=(0.57923, 0.40558, -0.40558, -0.57923),convention="opengl"),
+        offset=TiledCameraCfg.OffsetCfg(
+            pos=(-0.151, 0, 0.73428),
+            rot=UPRIGHT_MAST_CAMERA_ROT,
+            convention="opengl",
+        ),
         data_types=["rgb",  "depth"],
         spawn=sim_utils.PinholeCameraCfg(
             focal_length=2.1,
@@ -274,3 +285,23 @@ class RoverRGBDRawTempEnvCfg(RoverEnvCfg):
     observations: RoverRGBDRawObservationsCfg = RoverRGBDRawObservationsCfg()
     scene: RoverZed2iWVGAEnvCfgTEMP = RoverZed2iWVGAEnvCfgTEMP(num_envs=8, env_spacing=4.0, replicate_physics=False)
     commands: CommandsNoVizCfg = CommandsNoVizCfg()
+
+
+@configclass
+class RoverDepthObservationsCfg:
+    @configclass
+    class PolicyCfg(ObsGroup):
+        actions = ObsTerm(func=mdp.last_action)
+        distance = ObsTerm(func=mdp.distance_to_target_euclidean,
+                           params={"command_name": "target_pose"}, scale=0.11)
+        heading = ObsTerm(func=mdp.angle_to_target_observation,
+                          params={"command_name": "target_pose"}, scale=1 / math.pi)
+        angle_diff = ObsTerm(func=mdp.angle_diff,
+                             params={"command_name": "target_pose"}, scale=1 / math.pi)
+        depth = ObsTerm(func=mdp.normalized_depth)
+
+        def __post_init__(self):
+            self.enable_corruption = False
+            self.concatenate_terms = True
+
+    policy: PolicyCfg = PolicyCfg()

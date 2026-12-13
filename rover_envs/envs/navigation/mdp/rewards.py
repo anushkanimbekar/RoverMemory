@@ -167,3 +167,53 @@ def angle_to_goal_reward(env: ManagerBasedRLEnv, command_name: str) -> torch.Ten
 
     # Return the cosine of the angle, normalized by the maximum episode length.
     return angle_reward / env.max_episode_length
+
+
+def _root_xy(env: ManagerBasedRLEnv) -> torch.Tensor:
+    position = env.scene["robot"].data.root_pos_w
+    return getattr(position, "torch", position)[:, :2]
+
+
+def geodesic_distance_to_goal(env: ManagerBasedRLEnv, command_name: str) -> torch.Tensor:
+    """Path-around-rocks distance to the goal, from the terrain's precomputed per-pair fields.
+
+    Uses the same conservative grid that validated the obstacle pairs. The value is never
+    below the straight-line distance, which also keeps it exact near the goal.
+    """
+    from rover_envs.utils.obstacle_pairs import lookup_geodesic
+
+    terrain = env.scene.terrain
+    if getattr(terrain, "geodesic_fields", None) is None:
+        raise RuntimeError("Geodesic reward needs an obstacle-detour task (scene.terrain.require_obstacle_detour=True)")
+    geodesic = lookup_geodesic(terrain.geodesic_fields, terrain.geodesic_origins, terrain.geodesic_resolution,
+                               _root_xy(env), terrain.obstacle_pair_indices)
+    euclidean = torch.norm(env.command_manager.get_command(command_name)[:, :2], p=2, dim=-1)
+    return torch.where(torch.isnan(geodesic), euclidean, torch.maximum(geodesic, euclidean))
+
+
+def geodesic_distance_to_target_reward(env: ManagerBasedRLEnv, command_name: str) -> torch.Tensor:
+    """``distance_to_target_reward`` with geodesic instead of straight-line distance.
+
+    Driving around a rock now increases this reward instead of decreasing it.
+    """
+    distance = geodesic_distance_to_goal(env, command_name)
+    return (1.0 / (1.0 + (0.11 * distance * distance))) / env.max_episode_length
+
+
+def rock_proximity_penalty(env: ManagerBasedRLEnv, footprint_radius: float = 0.8, margin: float = 0.3) -> torch.Tensor:
+    """Penalty ramping from 0 at ``footprint_radius + margin`` to 1 at ``footprint_radius`` from rock.
+
+    Distances are from the rover origin to the nearest rock pixel of the terrain's rock map
+    (privileged information, used only in the reward). Normalized by the episode length.
+    """
+    terrain = env.scene.terrain
+    if getattr(terrain, "geodesic_fields", None) is None:
+        raise RuntimeError("Rock proximity penalty needs an obstacle-detour task (scene.terrain.require_obstacle_detour=True)")
+    rock_distance = terrain.rock_distance
+    cell = torch.floor((_root_xy(env) - torch.tensor(terrain.rock_distance_origin, device=env.device))
+                       / terrain.rock_distance_resolution).long()
+    row = cell[:, 1].clamp(0, rock_distance.shape[0] - 1)
+    col = cell[:, 0].clamp(0, rock_distance.shape[1] - 1)
+    distance = rock_distance[row, col]
+    penalty = ((footprint_radius + margin - distance) / margin).clamp(0.0, 1.0)
+    return penalty / env.max_episode_length

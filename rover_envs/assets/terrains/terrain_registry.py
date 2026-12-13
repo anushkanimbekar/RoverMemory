@@ -309,6 +309,14 @@ register_terrain_from_folder(
     description="Mars-like rocky terrain with obstacles",
 )
 
+# Mars terrain without rocks <= 25 cm tall, which the rover can straddle (made by tools/edit_rocks.py)
+register_terrain_from_folder(
+    name="mars_nolowrocks",
+    folder="mars/terrain1",
+    description="Mars terrain with rocks <= 25 cm removed",
+    rocks_merged="rocks_no_low.usd",
+)
+
 # Debug terrain
 register_terrain_from_folder(
     name="debug",
