@@ -8,7 +8,7 @@
 
 import yaml
 
-__all__ = ["parse_skrl_cfg"]
+__all__ = ["parse_skrl_cfg", "apply_legacy_inputs"]
 
 
 def parse_skrl_cfg(task_name) -> dict:
@@ -73,3 +73,31 @@ def convert_skrl_cfg(cfg):
 
     # parse agent configuration and convert to classes
     return update_dict(cfg)
+
+
+def apply_legacy_inputs(env_cfg, experiment_cfg) -> list[str]:
+    """Restore the input layout that checkpoints trained before the October 2026 fixes expect.
+
+    Two fixes changed what a policy sees: the encoder observation slice (off by one before)
+    and the mast camera orientation (upside-down before). Policies trained before them,
+    such as the bundled ``best_agent_*.pt`` files, must be evaluated with the old layout.
+
+    Returns:
+        list[str]: Human-readable descriptions of what was changed.
+    """
+    from rover_envs.envs.navigation.rover_env_camera_cfg import LEGACY_MAST_CAMERA_ROT, UPRIGHT_MAST_CAMERA_ROT
+
+    changes = []
+    for name, model in experiment_cfg.get("models", {}).items():
+        if not isinstance(model, dict):
+            continue
+        if model.get("type", "").endswith("Depth"):
+            raise ValueError("Depth models were only ever trained with the corrected inputs; drop --legacy-inputs")
+        if model.get("params", {}).get("encoder_layers"):
+            model.setdefault("params", {})["legacy_encoder_slice"] = True
+            changes.append(f"{name}: legacy encoder slice")
+    camera = getattr(env_cfg.scene, "tiled_camera", None)
+    if camera is not None and tuple(camera.offset.rot) == UPRIGHT_MAST_CAMERA_ROT:
+        camera.offset.rot = LEGACY_MAST_CAMERA_ROT
+        changes.append("mast camera: legacy upside-down orientation")
+    return changes

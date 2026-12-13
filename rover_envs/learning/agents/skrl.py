@@ -4,9 +4,10 @@ import copy
 import dataclasses
 from typing import Any, Dict, Optional
 
+import torch
 from gymnasium.spaces.box import Box
 from isaaclab.envs import ManagerBasedRLEnv
-from skrl.agents.torch.ppo import PPO, PPO_CFG
+from skrl.agents.torch.ppo import PPO, PPO_CFG, PPO_RNN
 from skrl.agents.torch.rpo import RPO, RPO_CFG
 from skrl.agents.torch.sac import SAC, SAC_CFG
 from skrl.agents.torch.td3 import TD3, TD3_CFG
@@ -56,6 +57,75 @@ def PPO_agent(experiment_cfg, observation_space: Box, action_space: Box, env: Ma
         device=env.device,
     )
     return agent
+
+
+class RecurrentPPO(PPO_RNN):
+    """skrl PPO_RNN that can also be evaluated with separate policy and value networks.
+
+    Outside training, skrl 2.1's ``record_transition`` reads value outputs that only exist in
+    training mode. Evaluation only needs the policy's state carried and reset per episode.
+    """
+
+    # Evaluation-only probe of whether the policy uses its memory: "none", "reset" or "shuffle".
+    memory_ablation = "none"
+
+    def record_transition(self, **kwargs):
+        if self.training:
+            # Adaptive-memory models report how much they rely on the LSTM (1) vs the skip path (0).
+            for role in ("policy", "value"):
+                gate = getattr(self.models.get(role), "last_gate_mean", None)
+                if gate is not None:
+                    self.track_data(f"Memory / Gate mean ({role})", gate.item())
+            return super().record_transition(**kwargs)
+        super(PPO_RNN, self).record_transition(**kwargs)
+        if self._rnn:
+            finished = (kwargs["terminated"] | kwargs["truncated"]).view(-1)
+            states = [s.clone() for s in self._rnn_final_states["policy"]]
+            for s in states:
+                s[:, finished] = 0
+            if self.memory_ablation == "reset":
+                states = [torch.zeros_like(s) for s in states]
+            elif self.memory_ablation == "shuffle":
+                # Cyclic shift by a random nonzero offset each step, so no rover keeps its own state.
+                # States are (layers, envs, hidden).
+                n = states[0].shape[1]
+                shift = int(torch.randint(1, max(n, 2), (1,)))
+                states = [torch.roll(s, shifts=shift, dims=1) for s in states]
+            self._rnn_initial_states["policy"] = states
+
+
+@AgentFactory.register_agent("PPO_LSTM")
+@AgentFactory.register_agent("PPO_LSTM_MATCHED")  # same agent; its config matches PPO except for memory
+@AgentFactory.register_agent("PPO_LSTM_GATED")  # same agent; matched config with a gated skip around the LSTM
+def PPO_LSTM_agent(experiment_cfg, observation_space: Box, action_space: Box, env: ManagerBasedRLEnv, models: Optional[Dict] = None):
+    """Create a recurrent PPO agent (skrl PPO_RNN) for models that expose an ``rnn`` specification."""
+    rollouts = experiment_cfg["agent"]["rollouts"]
+    mini_batches = experiment_cfg["agent"]["mini_batches"]
+    memory = RandomMemory(memory_size=rollouts, num_envs=env.num_envs, device=env.device)
+
+    if models is None:
+        model_cfg = copy.deepcopy(experiment_cfg["models"])
+        for config in model_cfg.values():
+            if isinstance(config, dict):
+                config.setdefault("params", {})["num_envs"] = env.num_envs
+        models = ModelFactory.create_models(env, observation_space, action_space, model_cfg)
+
+    # skrl samples each env's rollout contiguously, then splits that list into equal mini-batches
+    # and each mini-batch into sequences. Every sequence must lie inside one env's rollout.
+    length = models["policy"].get_specification()["rnn"]["sequence_length"]
+    if rollouts % length or env.num_envs % mini_batches:
+        raise ValueError(f"PPO_LSTM needs rollouts ({rollouts}) divisible by sequence_length ({length}) "
+                         f"and num_envs ({env.num_envs}) divisible by mini_batches ({mini_batches})")
+
+    agent_cfg = _build_agent_cfg(PPO_CFG, experiment_cfg["agent"])
+    return RecurrentPPO(
+        models=models,
+        memory=memory,
+        cfg=agent_cfg,
+        observation_space=observation_space,
+        action_space=action_space,
+        device=env.device,
+    )
 
 
 @AgentFactory.register_agent("TRPO")

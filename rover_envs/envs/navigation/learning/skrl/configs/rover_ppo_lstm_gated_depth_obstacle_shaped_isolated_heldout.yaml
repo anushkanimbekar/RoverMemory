@@ -1,0 +1,56 @@
+# Adaptive memory: rover_ppo_lstm_matched_depth_obstacle_shaped_isolated_heldout.yaml plus a gated skip path.
+# The head sees g * LSTM(features) + (1 - g) * Linear(features), g = sigmoid(Linear([features, LSTM out])),
+# so it can use or bypass memory per step. Everything else (head, LSTM size, PPO settings) is identical.
+# TensorBoard logs the mean gate under "Memory / Gate mean (policy|value)".
+seed: 42
+
+models:
+  separate: False
+  policy:
+    type: "GaussianPolicyDepthLSTMGated"
+    params:
+      mlp_input_size: 5
+      mlp_layers: [256, 160, 128]
+      mlp_activation: "leaky_relu"
+      encoder_layers: [80,60]
+      lstm_hidden_size: 128
+      lstm_num_layers: 1
+      sequence_length: 20  # must divide rollouts
+
+  value:
+    type: "ValueNetworkDepthLSTMGated"
+    params:
+      mlp_input_size: 5
+      mlp_layers: [256, 160, 128]
+      mlp_activation: "leaky_relu"
+      encoder_layers: [80,60]
+      lstm_hidden_size: 128
+      lstm_num_layers: 1
+      sequence_length: 20  # must divide rollouts
+
+agent:
+  rollouts: 60
+  learning_epochs: 4
+  mini_batches: 64  # must divide num_envs: each mini-batch holds whole env rollouts
+  discount_factor: 0.99
+  gae_lambda: 0.95
+  learning_rate: 1.e-4
+
+  random_timesteps: 0
+  learning_starts: 0
+  grad_norm_clip: 0.5 #1.0
+  ratio_clip: 0.2
+  value_clip: 0.2
+  entropy_loss_scale: 0.005
+  value_loss_scale: 1.0
+  kl_threshold: 0.008
+  experiment:
+    directory: "rover_ppo_lstm_gated_depth_obstacle_shaped_isolated_heldout"
+    experiment_name: ""
+    write_interval: 40
+    checkpoint_interval: 5000
+    wandb: True             # whether to use Weights & Biases
+
+trainer:
+  environment_info: log
+  timesteps: 100000

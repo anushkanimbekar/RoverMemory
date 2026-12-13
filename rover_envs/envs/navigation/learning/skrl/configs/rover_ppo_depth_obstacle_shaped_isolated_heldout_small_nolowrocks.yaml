@@ -1,0 +1,49 @@
+# rover_ppo_depth_obstacle_shaped_isolated_heldout.yaml on the SmallNoLowRocks task (6 m goals, smaller training area, rocks <= 25 cm removed); differs only in log directory and entropy_loss_scale 0.005 (set here instead of by flag).
+seed: 42
+
+models:
+  separate: False
+  policy:
+    type: "GaussianPolicyDepth"
+    params:
+      mlp_input_size: 5
+      mlp_layers: [256, 160, 128]
+      mlp_activation: "leaky_relu"
+      encoder_layers: [80,60]
+      encoder_activation: "leaky_relu"
+
+  value:
+    type: "ValueNetworkDepth"
+    params:
+      mlp_input_size: 5
+      mlp_layers: [256, 160, 128]
+      mlp_activation: "leaky_relu"
+      encoder_layers: [80,60]
+      encoder_activation: "leaky_relu"
+
+agent:
+  rollouts: 60
+  learning_epochs: 4
+  mini_batches: 60
+  discount_factor: 0.99
+  gae_lambda: 0.95
+  learning_rate: 1.e-4
+
+  random_timesteps: 0
+  learning_starts: 0
+  grad_norm_clip: 0.5 #1.0
+  ratio_clip: 0.2
+  value_clip: 0.2
+  entropy_loss_scale: 0.005  # the PPO comparison runs used --entropy-loss-scale 0.005
+  value_loss_scale: 1.0
+  kl_threshold: 0.008
+  experiment:
+    directory: "rover_ppo_depth_obstacle_shaped_isolated_heldout_small_nolowrocks"
+    experiment_name: ""
+    write_interval: 40
+    checkpoint_interval: 5000
+    wandb: True             # whether to use Weights & Biases
+
+trainer:
+  environment_info: log
+  timesteps: 100000

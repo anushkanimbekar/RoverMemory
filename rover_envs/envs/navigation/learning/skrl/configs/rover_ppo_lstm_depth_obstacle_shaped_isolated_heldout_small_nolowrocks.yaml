@@ -1,0 +1,53 @@
+# rover_ppo_lstm_depth_obstacle_shaped_isolated_heldout.yaml on the SmallNoLowRocks task (6 m goals, smaller training area, rocks <= 25 cm removed); only the log directory differs.
+seed: 42
+
+models:
+  separate: False
+  policy:
+    type: "GaussianPolicyDepthLSTM"
+    params:
+      mlp_input_size: 5
+      mlp_layers: [160, 128]
+      mlp_activation: "leaky_relu"
+      encoder_layers: [80,60]
+      lstm_hidden_size: 128
+      lstm_num_layers: 1
+      sequence_length: 20  # must divide rollouts
+
+  value:
+    type: "ValueNetworkDepthLSTM"
+    params:
+      mlp_input_size: 5
+      mlp_layers: [160, 128]
+      mlp_activation: "leaky_relu"
+      encoder_layers: [80,60]
+      lstm_hidden_size: 128
+      lstm_num_layers: 1
+      sequence_length: 20  # must divide rollouts
+
+agent:
+  rollouts: 60
+  learning_epochs: 4
+  mini_batches: 32  # must divide num_envs: each mini-batch holds whole env rollouts
+  discount_factor: 0.99
+  gae_lambda: 0.95
+  learning_rate: 1.e-4
+
+  random_timesteps: 0
+  learning_starts: 0
+  grad_norm_clip: 0.5 #1.0
+  ratio_clip: 0.2
+  value_clip: 0.2
+  entropy_loss_scale: 0.0
+  value_loss_scale: 1.0
+  kl_threshold: 0.008
+  experiment:
+    directory: "rover_ppo_lstm_depth_obstacle_shaped_isolated_heldout_small_nolowrocks"
+    experiment_name: ""
+    write_interval: 40
+    checkpoint_interval: 5000
+    wandb: True             # whether to use Weights & Biases
+
+trainer:
+  environment_info: log
+  timesteps: 100000
