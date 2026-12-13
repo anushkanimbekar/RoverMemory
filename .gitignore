@@ -356,8 +356,5 @@ outputs/
 *.etli
 # Generated outputs of the memory study (rebuild with the scripts next to them)
 experiments/figures/fig_*
-teaser_video/build/
-teaser_video/teaser.mp4
-teaser_video/terrain_map.npz
 # Fixed 256-route test banks of the memory study (needed to reproduce the test results)
 !experiments/test_banks/*.npz

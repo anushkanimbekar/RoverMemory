@@ -26,7 +26,6 @@ an easier task. Resetting the matched LSTM's hidden state to zero at every step 
 | Fixed-route testing and memory ablation in evaluation | `examples/03_inference/eval.py` (`--scenario-file`, `--scenario-indices`, `--memory-ablation`) |
 | Experiment scripts, test banks, scoring, figures | `experiments/`, `tools/score_heldout_test.py`, `tools/score_memory_ablation.py` |
 | Unit tests | `tools/test_*.py` |
-| Teaser video | `teaser_video/` |
 
 Feature documentation: [obstacle avoidance task](docs/src/examples/obstacle_avoidance.md),
 [depth training](docs/src/examples/depth_training.md), [periodic validation](docs/src/examples/periodic_validation.md),
@@ -106,9 +105,8 @@ python3 tools/score_memory_ablation.py --base logs/heldout_test_easier --ablatio
 `python3 experiments/figures/make_figures.py` redraws the architecture, entropy, validation-curve and gate figures
 from it. `fetch_tensorboard.py` refreshes the snapshot from a running TensorBoard.
 
-**5. Trajectories and video.** `examples/03_inference/record_trajectories.py` records paths and onboard camera
-frames for a run's checkpoints on chosen routes. `teaser_video/` builds the project video from those recordings;
-see [teaser_video/narration_script.md](teaser_video/narration_script.md).
+**5. Trajectories.** `examples/03_inference/record_trajectories.py` records paths and onboard camera frames for a
+run's checkpoints on chosen routes.
 
 ### Test banks
 
