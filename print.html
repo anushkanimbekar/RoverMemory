@@ -1,0 +1,1436 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>RLRoverLab Documentation</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-586ab1dd.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-27aa2121.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">RLRoverLab Documentation</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<!-- This is the initial pre-release of this RL-suite. Please let me know if there is information missing by contacting me at abmoRobotics@gmail.com. -->
+<h1 id="rl-suite-overview"><a class="header" href="#rl-suite-overview">RL-suite Overview</a></h1>
+<p>Welcome to the RL-suite documentation! This suite is designed to provide comprehensive resources for developing and testing reinforcement learning algorithms with a focus on space robotics. Below you will find links to various sections of our documentation, including installation instructions, examples, task details, development guides, and benchmarks.</p>
+<h2 id="table-of-contents"><a class="header" href="#table-of-contents">Table of Contents</a></h2>
+<ul>
+<li><a href="#installation-guide"><strong>Installing the suite</strong></a>: Step-by-step guide on how to get the RL-suite up and running on your system.</li>
+<li><a href="#examples"><strong>Examples of using the suite</strong></a>: A collection of examples showcasing the capabilities of the RL-suite and how to use it for your projects.</li>
+<li><a href="tasks/tasks.html"><strong>Task Details</strong></a>: Detailed descriptions of the tasks available within the suite, including their objectives, input/output specifications, and evaluation metrics.</li>
+<li><a href="#addings-new-robots-or-assets"><strong>Developing new tasks and adding assets</strong></a>: Guidelines on how to extend the RL-suite by developing new tasks or adding new assets.</li>
+<li><a href="#benchmarks"><strong>Benchmarks</strong></a>: Benchmark results for different reinforcement learning algorithms using the tasks provided in the suite.</li>
+</ul>
+<h2 id="getting-help"><a class="header" href="#getting-help">Getting Help</a></h2>
+<p>If you encounter any issues or have questions regarding the RL-suite, please don’t hesitate to reach out by emailing me at <a href="mailto:abmoRobotics@gmail.com">abmoRobotics@gmail.com</a>.</p>
+<p>Thank you for exploring the RL-suite.</p>
+<div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="installation-guide"><a class="header" href="#installation-guide">Installation Guide</a></h1>
+<p>This guide provides detailed instructions for setting up the RL-suite using Docker, which simplifies the installation process of Isaac Sim, Isaac Lab, and our suite. Additionally, we provide steps for native installation.</p>
+<h2 id="prerequisites"><a class="header" href="#prerequisites">Prerequisites</a></h2>
+<p>Before you begin, ensure your system meets the following requirements:</p>
+<h3 id="hardware-requirements"><a class="header" href="#hardware-requirements">Hardware Requirements</a></h3>
+<ul>
+<li><strong>GPU</strong>: RTX GPU with at least 8 GB VRAM (Tested on NVIDIA RTX 3090 and NVIDIA RTX A6000)</li>
+<li><strong>CPU</strong>: Intel i5/i7 or equivalent</li>
+<li><strong>RAM</strong>: 32GB or more</li>
+</ul>
+<h3 id="software-requirements"><a class="header" href="#software-requirements">Software Requirements</a></h3>
+<ul>
+<li><strong>Operating System</strong>: Ubuntu 22.04 or 24.04</li>
+<li><strong>Packages</strong>: Docker and Nvidia Container Toolkit</li>
+</ul>
+<h2 id="installation"><a class="header" href="#installation">Installation</a></h2>
+<p>There are two ways to install the RL-suite: using Docker or natively.</p>
+<p>The steps for each method are outlined in the following pages:</p>
+<ul>
+<li><a href="#docker">Installation Using Docker</a></li>
+<li><a href="#native">Native Installation</a></li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="docker"><a href="#docker" class="header">Docker</a></h1>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h2 id="installation-using-docker"><a class="header" href="#installation-using-docker">Installation Using Docker</a></h2>
+<p>Docker is the <strong>recommended installation method</strong> as it provides a consistent environment with all dependencies pre-installed.</p>
+<p>The image is pinned to Isaac Sim <code>6.0.1</code> (including its multi-architecture image digest), Isaac Lab
+<code>v3.0.0-beta2.patch1</code> (<code>ffff603</code>), and Python 3.12.</p>
+<h3 id="prerequisites-1"><a class="header" href="#prerequisites-1">Prerequisites</a></h3>
+<ul>
+<li>
+<p><strong>.Xauthority for graphical access:</strong> Run the following command to verify or create .Xauthority.</p>
+<pre><code class="language-bash">[ ! -f ~/.Xauthority ] &amp;&amp; touch ~/.Xauthority &amp;&amp; echo ".Xauthority created" || echo ".Xauthority already exists"
+</code></pre>
+</li>
+<li>
+<p><strong>Nvidia Container Toolkit:</strong> see <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">nvidia-container-toolkit</a></p>
+<p><em>After installing the toolkit remember to configure the container runtime for docker using</em></p>
+<pre><code class="language-bash">sudo nvidia-ctk runtime configure --runtime=docker
+sudo systemctl restart docker
+</code></pre>
+<p><em>You may need to allow docker to access X server if you want to use the GUI:</em></p>
+<pre><code class="language-bash">xhost +local:docker
+</code></pre>
+</li>
+<li>
+<p><strong>Login to NGC</strong></p>
+<ol>
+<li><a href="https://docs.nvidia.com/ai-enterprise/deployment-guide-spark-rapids-accelerator/0.1.0/appendix-ngc.html">Generate NGC API Key </a></li>
+<li>Login with the NGC API as password</li>
+</ol>
+<pre><code class="language-docker login nvcr.io">Username: $oauthtoken
+Password:
+</code></pre>
+</li>
+<li>
+<p><strong>Docker Compose:</strong></p>
+<ol>
+<li>Install Docker Compose</li>
+<li>Verify using</li>
+</ol>
+<pre><code>docker compose version
+</code></pre>
+</li>
+</ul>
+<h3 id="building-the-docker-image"><a class="header" href="#building-the-docker-image">Building the Docker Image</a></h3>
+<ol>
+<li>
+<p><strong>Clone the repository and navigate to the docker directory</strong>:</p>
+<pre><code class="language-bash">git clone https://github.com/abmoRobotics/RLRoverLab
+cd RLRoverLab
+</code></pre>
+</li>
+<li>
+<p><strong>Download terrain assets:</strong></p>
+<pre><code class="language-bash">pip3 install gdown
+python3 download_usd.py
+</code></pre>
+</li>
+<li>
+<p><strong>Build and start the Docker container</strong>:</p>
+<pre><code class="language-bash">cd docker
+./run.sh
+docker exec -it rover-lab-base bash
+</code></pre>
+</li>
+<li>
+<p><strong>Verify the installed versions</strong> inside the container:</p>
+<pre><code class="language-bash">cd /workspace/rlroverlab
+python tools/verify_stack.py
+</code></pre>
+</li>
+</ol>
+<h3 id="usage"><a class="header" href="#usage">Usage</a></h3>
+<h4 id="training-an-agent"><a class="header" href="#training-an-agent">Training an Agent</a></h4>
+<p>To train an agent headlessly, use the following command inside the Docker container:</p>
+<pre><code class="language-bash">cd /workspace/rlroverlab
+python examples/02_training/train.py --task="AAURoverEnv-v0" --num_envs=256 --viz none
+</code></pre>
+<h4 id="evaluating-a-pre-trained-policy"><a class="header" href="#evaluating-a-pre-trained-policy">Evaluating a Pre-trained Policy</a></h4>
+<p>To evaluate a pre-trained policy, use the following command inside the Docker container:</p>
+<pre><code class="language-bash">cd /workspace/rlroverlab
+python examples/03_inference/eval.py --task="AAURoverEnv-v0" --num_envs=32 --viz none
+</code></pre>
+<h4 id="running-with-the-kit-viewer"><a class="header" href="#running-with-the-kit-viewer">Running with the Kit viewer</a></h4>
+<p>Pass <code>--viz kit</code> from a machine with a working local display and X11 access:</p>
+<pre><code class="language-bash">cd /workspace/rlroverlab
+python examples/01_demos/01_zero_agent.py --task="AAURoverEnvSimple-v0" --num_envs=1 --viz kit
+</code></pre>
+<p>Isaac Lab 3.0 deprecates <code>--headless</code>; use <code>--viz none</code> to force headless execution. Camera and RGB-D tasks enable their required camera extensions automatically.</p>
+<h3 id="development-workflow"><a class="header" href="#development-workflow">Development Workflow</a></h3>
+<p>The Docker setup bind-mounts the repository to <code>/workspace/rlroverlab/</code>, so any changes you make to the code on your host machine are immediately reflected inside the container. This makes it ideal for development:</p>
+<ol>
+<li>Edit code on your host machine using your preferred editor</li>
+<li>Run/test inside the container</li>
+<li>No need to rebuild the container for code changes</li>
+</ol>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="native"><a href="#native" class="header">Native</a></h1>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h2 id="native-installation"><a class="header" href="#native-installation">Native Installation</a></h2>
+<p>Docker is the validated installation path. For native development, use a clean Python 3.12 environment and the exact Isaac Sim/Lab versions below.</p>
+<h3 id="prerequisites-2"><a class="header" href="#prerequisites-2">Prerequisites</a></h3>
+<ul>
+<li>Ubuntu 22.04 or 24.04</li>
+<li>Python 3.12</li>
+<li>NVIDIA RTX GPU and a compatible production driver</li>
+<li>At least 50 GB of free disk space</li>
+<li><code>git</code>, <code>git-lfs</code>, and <a href="https://docs.astral.sh/uv/">uv</a></li>
+</ul>
+<h3 id="install-the-pinned-simulation-stack"><a class="header" href="#install-the-pinned-simulation-stack">Install the pinned simulation stack</a></h3>
+<pre><code class="language-bash">uv venv --python 3.12 --seed env_roverlab
+source env_roverlab/bin/activate
+
+uv pip install "isaacsim[all,extscache]==6.0.1.0" \
+  --extra-index-url https://pypi.nvidia.com \
+  --index-strategy unsafe-best-match \
+  --prerelease=allow
+
+git clone https://github.com/isaac-sim/IsaacLab.git \
+  --branch v3.0.0-beta2.patch1
+cd IsaacLab
+test "$(git rev-parse HEAD)" = "ffff603eafc6b74264a5261cc0183d6a65390d78"
+./isaaclab.sh --install 'rl[skrl],visualizer[kit]'
+cd ..
+</code></pre>
+<h3 id="install-rlroverlab"><a class="header" href="#install-rlroverlab">Install RLRoverLab</a></h3>
+<pre><code class="language-bash">git clone https://github.com/abmoRobotics/RLRoverLab.git
+cd RLRoverLab
+uv pip install --editable .
+python download_usd.py
+</code></pre>
+<p>Set the source checkout location when it differs from the Docker default, then verify the stack:</p>
+<pre><code class="language-bash">export ISAAC_LAB_PATH="$(cd ../IsaacLab &amp;&amp; pwd)"
+python tools/verify_stack.py
+</code></pre>
+<h3 id="run-navigation"><a class="header" href="#run-navigation">Run navigation</a></h3>
+<p>Force headless execution with <code>--viz none</code>:</p>
+<pre><code class="language-bash">python examples/01_demos/01_zero_agent.py \
+  --task AAURoverEnvSimple-v0 --num_envs 1 --viz none
+</code></pre>
+<p>Open the local Kit viewer with <code>--viz kit</code>:</p>
+<pre><code class="language-bash">python examples/01_demos/01_zero_agent.py \
+  --task AAURoverEnvSimple-v0 --num_envs 1 --viz kit
+</code></pre>
+<p>Use <code>--device cpu</code> when CPU physics is required. Isaac Lab 3.0 deprecates the old <code>--headless</code> and <code>--cpu</code> flags.</p>
+<p>Manipulation configurations are not currently set up or included in the validated workflow.</p>
+<div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="quick-start-guide"><a class="header" href="#quick-start-guide">Quick Start Guide</a></h1>
+<p>This guide will help you get started with RLRoverLab quickly. Follow these steps to set up the environment and run your first training or evaluation.</p>
+<h2 id="prerequisites-3"><a class="header" href="#prerequisites-3">Prerequisites</a></h2>
+<p>Before starting, ensure you have:</p>
+<ul>
+<li>NVIDIA GPU with at least 8GB VRAM</li>
+<li>Ubuntu 20.04 or 22.04</li>
+<li>Docker and NVIDIA Container Toolkit installed (see <a href="#docker">Docker Installation</a>)</li>
+</ul>
+<h2 id="quick-setup-with-docker"><a class="header" href="#quick-setup-with-docker">Quick Setup with Docker</a></h2>
+<ol>
+<li>
+<p><strong>Clone the repository</strong>:</p>
+<pre><code class="language-bash">git clone https://github.com/abmoRobotics/RLRoverLab
+cd RLRoverLab
+</code></pre>
+</li>
+<li>
+<p><strong>Download terrain assets</strong>:</p>
+<pre><code class="language-bash">pip3 install gdown
+python3 download_usd.py
+</code></pre>
+</li>
+<li>
+<p><strong>Start the Docker container</strong>:</p>
+<pre><code class="language-bash">cd docker
+./run.sh
+docker exec -it rover-lab-base bash
+</code></pre>
+</li>
+</ol>
+<h2 id="running-your-first-example"><a class="header" href="#running-your-first-example">Running Your First Example</a></h2>
+<h3 id="1-train-a-simple-agent"><a class="header" href="#1-train-a-simple-agent">1. Train a Simple Agent</a></h3>
+<p>Train a PPO agent on the simple AAU rover environment in forced headless mode:</p>
+<pre><code class="language-bash">cd examples/02_training
+/workspace/isaac_lab/isaaclab.sh -p train.py --task="AAURoverEnvSimple-v0" --num_envs=128 --viz none
+</code></pre>
+<h3 id="2-evaluate-a-pre-trained-model"><a class="header" href="#2-evaluate-a-pre-trained-model">2. Evaluate a Pre-trained Model</a></h3>
+<p>If you have a trained model, evaluate it:</p>
+<pre><code class="language-bash">cd examples/03_inference
+/workspace/isaac_lab/isaaclab.sh -p eval.py --task="AAURoverEnvSimple-v0" --num_envs=32 --checkpoint=path/to/your/model.pt --viz none
+</code></pre>
+<h3 id="3-demo-with-zero-agent"><a class="header" href="#3-demo-with-zero-agent">3. Demo with Zero Agent</a></h3>
+<p>Run a basic demo in the Kit viewer:</p>
+<pre><code class="language-bash">cd examples/01_demos
+/workspace/isaac_lab/isaaclab.sh -p 01_zero_agent.py --viz kit
+</code></pre>
+<h2 id="available-environments"><a class="header" href="#available-environments">Available Environments</a></h2>
+<p>The suite provides several pre-configured environments:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Environment ID</th><th>Robot</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>AAURoverEnvSimple-v0</code></td><td>AAU Rover (Simple)</td><td>Simplified rover with basic sensors</td></tr>
+<tr><td><code>AAURoverEnv-v0</code></td><td>AAU Rover</td><td>Full rover with advanced sensors</td></tr>
+<tr><td><code>Exomy-v0</code></td><td>Exomy</td><td>ESA’s ExoMy rover</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="whats-next"><a class="header" href="#whats-next">What’s Next?</a></h2>
+<ul>
+<li><a href="#examples">Explore more examples</a></li>
+<li><a href="tasks/environment_overview.html">Learn about available environments</a></li>
+<li><a href="training/training.html">Understand the training process</a></li>
+<li><a href="#addings-new-robots-or-assets">Add your own robot</a></li>
+</ul>
+<h2 id="troubleshooting"><a class="header" href="#troubleshooting">Troubleshooting</a></h2>
+<h3 id="common-issues"><a class="header" href="#common-issues">Common Issues</a></h3>
+<ol>
+<li><strong>GPU Memory Issues</strong>: Reduce <code>--num_envs</code> parameter</li>
+<li><strong>Docker Permission Issues</strong>: Ensure your user is in the docker group</li>
+<li><strong>Display Issues</strong>: Run <code>xhost +local:docker</code> before starting the container</li>
+</ol>
+<p>For more detailed troubleshooting, see the <a href="#installation-guide">Installation Guide</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="examples"><a href="#examples" class="header">Examples</a></h1>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<p>We provide a number of examples on how to use the suite, these can be found in the examples directory. Below we show how to run the files.</p>
+<h2 id="training-a-new-agent"><a class="header" href="#training-a-new-agent">Training a new agent</a></h2>
+<p>In the example we show how to train a new agent using the suite:</p>
+<pre><code class="language-bash"># Run training script or evaluate pre-trained policy
+cd examples/02_training/train.py
+python train.py --task="AAURoverEnv-v0" --num_envs=128
+python train.py --task="AAURoverEnvSimple-v0" --num_envs=128
+</code></pre>
+<h2 id="using-pre-trained-agent"><a class="header" href="#using-pre-trained-agent">Using pre-trained agent</a></h2>
+<pre><code class="language-bash"># Run training script or evaluate pre-trained policy
+cd examples/03_inference
+python eval.py --task="AAURoverEnv-v0" --num_envs=32
+python eval.py --task="AAURoverEnvSimple-v0" --num_envs=32
+</code></pre>
+<h3 id="checkpoints-trained-before-the-input-fixes"><a class="header" href="#checkpoints-trained-before-the-input-fixes">Checkpoints trained before the input fixes</a></h3>
+<p>Two fixes in October 2026 changed what a policy observes: the encoder observation
+slice (it used to pass the last navigation input to the encoder and drop the final
+height-scan/feature value) and the mast camera orientation (images used to be upside
+down). Checkpoints trained before them need the old layout:</p>
+<ul>
+<li><code>eval.py --legacy-inputs auto</code> (default) enables it only for a task’s bundled
+<code>best_agent_*.pt</code>, which was trained upstream with the old layout.</li>
+<li><code>--legacy-inputs on</code> for your own pre-fix checkpoints; <code>off</code> to force the new layout.</li>
+<li><code>train.py --legacy-inputs</code> when resuming a pre-fix checkpoint.</li>
+</ul>
+<p>Depth models were always trained with the corrected layout and reject the flag.</p>
+<h2 id="recording-data"><a class="header" href="#recording-data">Recording data</a></h2>
+<pre><code class="language-bash"># Run training script or evaluate pre-trained policy
+cd examples/03_inference
+python eval.py --task="AAURoverEnv-v0" --num_envs=32 --dataset_name="dataset_name" --dataset_dir="../../datasets"
+python eval.py --task="AAURoverEnvSimple-v0" --num_envs=32 --dataset_name="dataset_name" --dataset_dir="../../datasets"
+</code></pre>
+<p>See <a href="#dataset-recordings">Dataset Recordings</a> for the legacy
+robomimic-style HDF5 format and the optimized RGB-D format.</p>
+<div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="depth-obstacle-avoidance-task"><a class="header" href="#depth-obstacle-avoidance-task">Depth obstacle-avoidance task</a></h1>
+<p>Task: <code>AAURoverEnvDepthObstacle-v0</code>. Existing task IDs are unchanged.</p>
+<p>At scene creation a deterministic bank of 512 start/goal pairs is validated:</p>
+<ul>
+<li>Starts are chosen from the existing safe spawn pool.</li>
+<li>Goal XY is exactly 9 metres from start, with random candidate bearing.</li>
+<li>An actual rock footprint must intersect the middle 60% of the direct centerline.</li>
+<li>Start and goal must be free on a conservative traversability map. Goals are at
+least 7 metres inside the terrain boundary.</li>
+<li>Rocks are expanded by 0.8 m; the existing steep-slope safety mask and missing
+terrain are blocked. Additional coarse-cell-diagonal padding makes the 0.25 m
+planning grid conservative relative to the source raster.</li>
+<li>Four-connected A* must find a route at most 27 metres long. The route must stay
+within 11.5 metres of the goal (the episode’s far-from-goal limit is 12 m).</li>
+<li>No valid bank means startup fails; there is no fallback to unobstructed episodes.</li>
+</ul>
+<p>Each reset randomly selects a pair. Start and desired goal headings are still random.
+The terrain and rock geometry are fixed. Sampling uses seed 12345; the same scene
+produces the same bank across runs. This is a finite training distribution, not a
+held-out evaluation set. Use separate seeds/maps for a generalization study.</p>
+<p>The validation route is never provided to the policy or used as an action/reward.
+It is a geometric reachability check, not proof of traversability under the rover’s
+full dynamics or turning radius. The 0.8 m clearance is an explicit approximate
+circular footprint and should be calibrated against the physical robot envelope.</p>
+<h2 id="training"><a class="header" href="#training">Training</a></h2>
+<pre><code class="language-bash">python examples/02_training/train.py --task AAURoverEnvDepthObstacle-v0 \
+  --num_envs 64 --steps 100000 --checkpoint-interval 5000 --seed 42 --viz none
+</code></pre>
+<p>PPO, depth CNN, 64x64 depth input, navigation inputs and reward functions match
+<code>AAURoverEnvDepth-v0</code>. Logs go to <code>logs/skrl/rover_ppo_depth_obstacle</code>.
+Initialization saves the bank and sample route diagrams to <code>outputs/obstacle_pairs_&lt;timestamp&gt;</code>.</p>
+<p>Use <code>--trajectory-all --trajectory-dir outputs/NEW_DIRECTORY</code> with evaluation to
+inspect actual paths and outcomes. Existing depth checkpoints can be evaluated on
+this harder task, but that does not make them trained on obstacle-constrained pairs.</p>
+<h2 id="shaped-variant-aauroverenvdepthobstacleshaped-v0"><a class="header" href="#shaped-variant-aauroverenvdepthobstacleshaped-v0">Shaped variant: <code>AAURoverEnvDepthObstacleShaped-v0</code></a></h2>
+<p>Identical to <code>AAURoverEnvDepthObstacle-v0</code> (same pairs, observations, PPO config)
+except for two reward terms:</p>
+<ul>
+<li><code>distance_to_target</code> uses the <strong>geodesic</strong> distance to the goal (shortest path
+around rocks on the same conservative 0.25 m grid that validated the pairs)
+instead of the straight-line distance, with the same <code>1 / (1 + 0.11 d^2)</code> form and
+weight. Driving around a rock now increases this reward instead of decreasing it.
+The value is never below the straight-line distance; 8-connected grid paths can
+overestimate open-ground distances by up to about 8%.</li>
+<li><code>rock_proximity</code> (weight -2, normalized by episode length) ramps linearly from 0 at
+1.1 m to 1 at 0.8 m between the rover origin and the nearest rock pixel.</li>
+</ul>
+<p>Both use the terrain rock map, which is privileged information; it enters the reward
+only, never the policy observations. Fields are precomputed per pair at startup for
+every obstacle-detour task (about 1 s, 25 MB for 576 pairs; the metrics use them too) and rebuilt when <code>eval.py --scenario-file</code> replaces
+the bank. Logs go to <code>logs/skrl/rover_ppo_depth_obstacle_shaped</code>. Compare against the
+unshaped task with the same seeds before attributing differences to the reward.</p>
+<h2 id="isolated-variants-no-other-rovers-in-the-camera"><a class="header" href="#isolated-variants-no-other-rovers-in-the-camera">Isolated variants: no other rovers in the camera</a></h2>
+<p><code>AAURoverEnvDepthObstacleIsolated-v0</code> and <code>AAURoverEnvDepthObstacleShapedIsolated-v0</code>
+are identical to their base tasks except that rovers are hidden from rendering.</p>
+<p>Why: all rovers share one terrain. Collisions between rovers are filtered, so they
+drive through each other, but every depth camera still renders the other rovers. In
+a 64-rover run of a trained policy, another rover was within the 10 m depth range 70%
+of the time and inside the camera’s view up to 30% of the time (ignoring rock
+occlusion). These are “ghost” obstacles with no collision, and they are absent on a
+real rover.</p>
+<p>How: every robot’s meshes are made invisible (physics, contacts and collisions with
+rocks are unchanged). Isaac Lab cannot hide robots per camera, so each rover’s own
+body disappears from its camera too. In simulation the body occupies 7–9 pixels per
+frame at the bottom centre of the 64×64 image (rows 56–63, columns 22–32, depending
+on steering and suspension). The fixed box rows 55–63, columns 21–33
+(<code>OWN_BODY_MASK_64</code>, 117 pixels, 2.9%) is set to 0 in the observation. <strong>Apply the same
+box to the real camera’s 64×64 depth image</strong> so the policy never sees the body in
+either domain. The box is only valid for the upright mast camera at 64×64.</p>
+<p>Side effects: rovers are invisible in the GUI viewport and recorded videos; use the
+trajectory tools to inspect paths. Goal debug markers are not rendered into the depth
+image (measured: no change beyond noise), so they stay on.</p>
+<p>Policies trained on the non-isolated tasks saw other rovers and their own body, so
+compare variants by training each from scratch.</p>
+<h2 id="easier-held-out-variant-aauroverenvdepthobstacleshapedisolatedheldoutsmallnolowrocks-v0"><a class="header" href="#easier-held-out-variant-aauroverenvdepthobstacleshapedisolatedheldoutsmallnolowrocks-v0">Easier held-out variant: <code>AAURoverEnvDepthObstacleShapedIsolatedHeldoutSmallNoLowRocks-v0</code></a></h2>
+<p><code>ShapedIsolatedHeldout</code> made easier in three ways:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th>Heldout</th><th>SmallNoLowRocks</th></tr>
+</thead>
+<tbody>
+<tr><td>Goal distance</td><td>9 m</td><td>6 m (<code>scene.terrain.goal_distance</code>; far-from-target cutoff 9 m)</td></tr>
+<tr><td>Training area</td><td>x 0–110 m, 1400 routes</td><td>x 0–60 m, 280 routes</td></tr>
+<tr><td>Validation + test area</td><td>x 150–200 m</td><td>x 90–200 m</td></tr>
+<tr><td>Rocks</td><td><code>mars</code>, 2000 rocks</td><td><code>mars_nolowrocks</code>: the 494 rocks ≤ 25 cm tall removed</td></tr>
+</tbody>
+</table>
+</div>
+<p>Rocks ≤ 25 cm can be straddled but still ended episodes on contact. Remaining rocks keep their size and place.
+The edited rock file is not in git. Rebuild it once per checkout, inside the container:</p>
+<pre><code class="language-bash">T=rover_envs/assets/terrains/mars/terrain1
+/isaac-sim/python.sh tools/edit_rocks.py --remove-below 0.25 $T/rocks_merged.usd $T/terrain_only.usd $T/rocks_no_low.usd
+</code></pre>
+<p>A rock’s height is its top minus the terrain under its centre. The tool drops the mesh’s cached PhysX
+collision data (<code>physxCookedData</code>) so collisions are rebuilt from the edited mesh. Collisions, the
+route/reward rock map and the depth image all come from that one mesh. <code>--scale</code> can also resize rocks.</p>
+<p>Configs exist for <code>PPO</code>, <code>PPO_LSTM</code>, <code>PPO_LSTM_MATCHED</code> and <code>PPO_LSTM_GATED</code> (all with entropy 0.005 except <code>PPO_LSTM</code>).
+The held-out test bank differs from Heldout’s, so compare models within this task, not against Heldout numbers.</p>
+<h2 id="pair-counts"><a class="header" href="#pair-counts">Pair counts</a></h2>
+<p><code>scene.terrain.obstacle_pair_count</code> (default 512) sets the training bank size and
+<code>scene.terrain.validation_pair_count</code> reserves extra pairs after it. The generator
+continues one deterministic sequence, so the training bank is identical with or
+without validation pairs. Both settings, together with <code>require_obstacle_detour</code>,
+survive <code>--terrain</code>. Each launch writes the bank, with each pair’s detour ratio
+(shortest path around rocks / straight line), to a fresh
+<code>outputs/obstacle_pairs_&lt;timestamp&gt;_&lt;suffix&gt;/</code> directory and prints the ratio’s
+quartiles (Mars terrain: 1.08 / 1.17 / 1.22 / 1.47 / 2.76 min to max).</p>
+<p>Tests: <code>python tools/test_obstacle_pairs.py</code> and <code>python tools/test_shaped_rewards.py</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="depth-camera-ppo-baseline"><a class="header" href="#depth-camera-ppo-baseline">Depth-camera PPO baseline</a></h1>
+<p><code>AAURoverEnvDepth-v0</code> uses an upright 64 x 64 simulated depth camera.
+It is not stereo reconstruction: the simulator supplies metric depth directly.
+Depth is clipped to 0–10 metres, divided by 10, and flattened after five inputs:
+previous action (2), goal distance, goal bearing, and desired heading error.
+Missing/positive-infinite depth maps to the far limit. No RGB or height map enters the policy.</p>
+<p>The actor and critic each have a trainable depth CNN and a feedforward MLP.
+There is no recurrent memory. The camera keeps the corrected RGB camera pose and
+field of view; the resolution and modality differ from the RGB baseline.</p>
+<h2 id="run-inside-the-training-container"><a class="header" href="#run-inside-the-training-container">Run inside the training container</a></h2>
+<pre><code class="language-bash">cd /workspace/rlroverlab
+python examples/02_training/train.py --task AAURoverEnvDepth-v0 \
+  --num_envs 64 --steps 100000 --checkpoint-interval 5000 --seed 42 --viz none
+</code></pre>
+<p>This collects 6.4 million transitions with 3,840 transitions per PPO rollout.
+The former four-rover camera runs collected 400,000 transitions. This run changes
+both observation/encoder and experience budget; it does not isolate depth’s benefit.
+The CLI seed currently seeds SKRL after environment creation, so it does not ensure
+identical initial terrain sampling across launches.</p>
+<p>Logs: <code>logs/skrl/rover_ppo_depth/&lt;run&gt;/</code>.</p>
+<h2 id="local-hardware-benchmark-rtx-5090-32-gb"><a class="header" href="#local-hardware-benchmark-rtx-5090-32-gb">Local hardware benchmark (RTX 5090, 32 GB)</a></h2>
+<p>Short 120-step runs, including two PPO updates, completed with 16, 32 and 64 rovers.
+16 rovers: approximately 126 transitions/s; 64: approximately 426 transitions/s.
+128 rovers exhausted GPU memory during renderer setup and the failed process was stopped.
+64 was selected. Short-run throughput is an estimate, not a long-run guarantee.
+Logs are saved as <code>logs/depth_benchmark_&lt;count&gt;.log</code>.</p>
+<h2 id="depth-preview"><a class="header" href="#depth-preview">Depth preview</a></h2>
+<pre><code class="language-bash">python examples/03_inference/eval.py --task AAURoverEnvDepth-v0 \
+  --num_envs 1 --checkpoint PATH_TO_CHECKPOINT --steps 200 --viz none \
+  --camera-data-type depth --camera-output-dir outputs/depth_preview
+</code></pre>
+<p>PNG and GIF previews use dark for near surfaces and bright for far/no-hit pixels.
+They are visualization images; the policy receives floating-point normalized depth.</p>
+<h2 id="model-checks"><a class="header" href="#model-checks">Model checks</a></h2>
+<pre><code class="language-bash">python tools/test_depth_policy.py
+</code></pre>
+<p>Checks that the CNN receives exactly the depth slice, depth affects actions and
+values, gradients reach the CNN, and incompatible image dimensions are rejected.</p>
+<div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="periodic-obstacle-navigation-validation"><a class="header" href="#periodic-obstacle-navigation-validation">Periodic obstacle-navigation validation</a></h1>
+<p>Enable it for obstacle-detour PPO training (<code>AAURoverEnvDepthObstacle-v0</code> or
+<code>AAURoverEnvDepthObstacleShaped-v0</code>):</p>
+<pre><code class="language-bash">./isaaclab.sh -p examples/02_training/train.py \
+  --task AAURoverEnvDepthObstacle-v0 --agent PPO --num_envs 64 \
+  --validation-interval 100 --viz none
+</code></pre>
+<p>Use the Python launcher installed in your environment (the container uses
+<code>/isaac-sim/python.sh</code>). The default interval is 0, which disables validation.</p>
+<h2 id="schedule-and-metrics"><a class="header" href="#schedule-and-metrics">Schedule and metrics</a></h2>
+<p>After at least 100 additional training episodes finish across all rovers,
+validation starts at the next PPO rollout/update boundary (60 control steps).
+The counter restarts after each check, so the actual interval can exceed 100.
+Every check evaluates one complete episode per rover: 64 scenarios with 64 rovers.
+The same scenarios, initial yaw angles, and random seed are reused each time.
+Actions are the policy’s deterministic means. No validation transitions enter
+PPO memory, and no optimizer updates are performed during validation.</p>
+<p>TensorBoard <code>Validation/</code> contains success, collision, timeout, and out-of-range
+percentages, episode duration, path length, estimated minimum rock clearance,
+and successful time to goal / extra path length when successes occur.
+Each point summarizes the entire validation batch, not a rolling window.
+With 64 rovers a single check is only 64 episodes, so it is noisy: a 50% success
+rate has a 95% interval of roughly 38-62%. <code>Validation/Success_rate_ci95_low_pct</code> and
+<code>_high_pct</code> give the Wilson interval for each check, and <code>Validation_smoothed/</code>
+averages the rate metrics over the last 5 checks. Once 5 checks exist, the policy with
+the best smoothed success is saved as <code>checkpoints/best_validation_agent.pt</code>
+(skrl’s own <code>best_agent.pt</code> tracks training reward instead).
+<code>Validation/Training_episodes</code> records the cumulative training episode count.
+The horizontal axis is training control steps, excluding validation steps.
+Detailed episode records are in <code>validation_episodes.jsonl</code>; fixed scenarios
+are in <code>validation_scenarios.npz</code> in the run directory.
+All <a href="#navigation-metrics-in-tensorboard">navigation metrics</a> are reported per check under
+<code>Validation/</code>, including the goal-approach, SPL, clearance, difficulty and behaviour
+tags. <code>validation_pairs.csv</code> lists every reserved pair’s detour ratio and full outcome
+history (S/C/F/T per check); <code>Validation/Pairs_never_solved_recent</code> and
+<code>Pairs_always_solved_recent</code> count pairs with no success, or only successes, over the
+last 5 checks.</p>
+<h2 id="scenario-split"><a class="header" href="#scenario-split">Scenario split</a></h2>
+<p>The deterministically generated training pairs (<code>obstacle_pair_count</code>, default
+512) remain the training bank. The generator continues its sequence to produce an
+additional pair for each validation rover (<code>validation_pair_count = num_envs</code>). These pairs have distinct spawn locations and are never
+sampled during training. They are reserved routes on the same terrain; nearby
+routes can overlap. This does not measure generalization to unseen terrain.
+A final test set should remain separate from validation used to choose models.</p>
+<h2 id="sharing-the-simulator"><a class="header" href="#sharing-the-simulator">Sharing the simulator</a></h2>
+<p>Validation reuses the existing simulation to stay within GPU memory limits.
+At the update boundary, unfinished training transitions are marked truncated
+(actual terminal conditions are preserved). PPO completes its update, then all
+rovers reset onto the validation routes. Unfinished training episodes are not
+counted as successes, collisions, or timeouts in <code>Navigation/</code>; the cumulative
+number is logged as <code>Navigation/Interrupted_episodes</code>.</p>
+<p>After all validation episodes finish, rovers reset to training routes. Training
+random-number-generator states are restored, but simulator trajectories are
+not preserved across the reset. Frequent validation adds runtime and interrupts
+long training episodes; increase the interval if that becomes disruptive.
+Validation does not consume the requested training-step budget.</p>
+<p>This trainer currently supports feedforward PPO on obstacle-detour tasks only.
+A future recurrent policy needs explicit hidden-state resets/isolation.</p>
+<h2 id="verification"><a class="header" href="#verification">Verification</a></h2>
+<p><code>tools/test_validation.py</code> checks deterministic action selection, exclusion from
+training records/updates, random-state restoration, one result per rover, the
+smoothed best-checkpoint rule, and the confidence interval.
+A short simulator run with <code>--episode-length-s 2 --steps 120 --num_envs 2 --validation-interval 4</code> exercises two validation passes between PPO updates.
+Do not compare metrics from this short diagnostic to full-length episodes.</p>
+<div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="navigation-metrics-in-tensorboard"><a class="header" href="#navigation-metrics-in-tensorboard">Navigation metrics in TensorBoard</a></h1>
+<p>Training and evaluation write <code>Navigation/*</code> scalars to the same run directory as
+SKRL’s own logs. <code>--metrics-window 100</code> sets the rolling window size. The full
+definitions are also stored in the run as the <code>Navigation/Definitions</code> text entry.</p>
+<p>Only naturally completed episodes enter the window. A reset requested by the caller,
+or stopping mid-episode, does not count as a failure. Terminal poses are sampled
+before automatic reset; teleport distances are excluded. Simultaneous completions are
+added in environment-ID order. Multiple termination flags can occur together, so
+outcome rates need not sum to 100%.</p>
+<h2 id="outcomes"><a class="header" href="#outcomes">Outcomes</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Tag</th><th>Definition</th></tr>
+</thead>
+<tbody>
+<tr><td>Success / Collision / Timeout / Far_from_target <code>_rate_pct</code></td><td>Episodes with that termination ÷ completed episodes × 100</td></tr>
+<tr><td>Completed_episodes, Window_episodes</td><td>Cumulative count; number in the current window</td></tr>
+<tr><td>Episode_duration_s_mean, Path_length_m_mean</td><td>Simulated duration; sampled XY travel</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="goal-approach-why-episodes-fail"><a class="header" href="#goal-approach-why-episodes-fail">Goal approach: why episodes fail</a></h2>
+<p>Success requires being inside the success radius (0.18 m, read from the <code>is_success</code>
+term) <strong>and</strong> within 0.1 rad of the goal heading. These tags separate the two.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Tag</th><th>Definition</th></tr>
+</thead>
+<tbody>
+<tr><td>Reached_goal_position_rate_pct</td><td>Inside the success radius at any control step</td></tr>
+<tr><td>Timeout_at_goal_misaligned_pct</td><td>Timed out after reaching the radius (alignment problem)</td></tr>
+<tr><td>Timeout_never_reached_goal_pct</td><td>Timed out without reaching it (navigation problem). The two sum to Timeout_rate_pct</td></tr>
+<tr><td>Failed_min/final_goal_distance_m_mean</td><td>Closest and final goal distance of failed episodes</td></tr>
+<tr><td>Reached_but_failed_heading_error_deg_mean</td><td>Smallest heading error achieved inside the radius, for episodes that reached it but failed</td></tr>
+<tr><td>Success_alignment_time_s_mean</td><td>Successful episodes: duration − time of first entering the radius. The rover cannot turn on the spot, so it usually passes the goal and loops back to align</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="efficiency-against-the-shortest-feasible-path"><a class="header" href="#efficiency-against-the-shortest-feasible-path">Efficiency against the shortest feasible path</a></h2>
+<p>On obstacle-pair tasks the reference is the <strong>geodesic</strong>: the shortest path around
+rocks on the same conservative 0.25 m grid that validated the pair (8-connected, so
+open-ground distances can be overestimated by up to about 8%). On other tasks it is the
+straight line. Each record stores which one was used in <code>shortest_path_source</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Tag</th><th>Definition</th></tr>
+</thead>
+<tbody>
+<tr><td>SPL_mean</td><td>Success weighted by path length: success × shortest ÷ max(path, shortest) (Anderson et al., 2018)</td></tr>
+<tr><td>Progress_ratio_mean, Failed_progress_ratio_mean</td><td>(shortest-path distance at start − at end) ÷ at start; 1 = at goal, 0 = no progress, negative = farther</td></tr>
+<tr><td>Success_time_to_goal_s_mean</td><td>Duration of successful episodes</td></tr>
+<tr><td>Success_extra_path_vs_shortest_m_mean</td><td>max(0, path − shortest), successes only</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="clearance"><a class="header" href="#clearance">Clearance</a></h2>
+<p>Computed from the terrain’s rock mask (0.05 m grid) at every control step.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Tag</th><th>Definition</th></tr>
+</thead>
+<tbody>
+<tr><td>Min_rock_distance_m_mean</td><td>Closest approach of the rover origin to a rock pixel</td></tr>
+<tr><td>Min_footprint_clearance_m_mean / _worst</td><td>Closest approach of the footprint box to a rock pixel</td></tr>
+<tr><td>Near_miss_rate_pct</td><td>Episodes without collision whose footprint clearance fell below 0.10 m</td></tr>
+</tbody>
+</table>
+</div>
+<p>The footprint box is x −0.50 … +0.54 m, y ±0.44 m in the root frame (x forward): the
+wheel centres measured from the simulated AAU rover (x −0.400 … +0.443, y ±0.389) plus
+the 0.1 m wheel radius and an assumed 0.05 m half wheel width. Pass <code>footprint=</code> to
+<code>EpisodeMetrics</code> for another robot. Pixel-centre distances are corrected by half a cell,
+so the estimate is unbiased but only accurate to about ±0.05 m; small negative values
+mean “touching within map accuracy”, not necessarily overlap. The rock mask comes from
+projected rock meshes and is not the physics collision geometry.</p>
+<h2 id="difficulty"><a class="header" href="#difficulty">Difficulty</a></h2>
+<p>Detour ratio = shortest path ÷ straight-line start-goal distance. On the default Mars
+bank the training pairs have quartiles of about 1.17 / 1.22 / 1.47 (range 1.08–2.76).</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Tag</th><th>Definition</th></tr>
+</thead>
+<tbody>
+<tr><td>Detour_low/, Detour_mid/, Detour_high/ <code>Success_rate_pct</code>, <code>Episodes</code></td><td>Success within ratio bins [1, 1.2), [1.2, 1.5), [1.5, ∞)</td></tr>
+</tbody>
+</table>
+</div>
+<p><code>pair_stats.csv</code> in the run directory lists each training pair’s detour ratio,
+attempts, successes and last 20 outcomes (S/C/F/T), rewritten every 200 completed
+episodes and on exit.</p>
+<h2 id="behaviour"><a class="header" href="#behaviour">Behaviour</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Tag</th><th>Definition</th></tr>
+</thead>
+<tbody>
+<tr><td>Stuck_time_pct_mean</td><td>Share of control steps with speed &lt; 0.05 m/s</td></tr>
+<tr><td>Blocked_time_pct_mean</td><td>Stuck while commanding &gt; 0.1 m/s (action index 0): physically blocked rather than choosing to stop</td></tr>
+<tr><td>Reversing_time_pct_mean</td><td>Share of steps moving backward faster than 0.05 m/s</td></tr>
+<tr><td>Action_jitter_mean</td><td>Mean L1 change between consecutive policy actions</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="reward-composition"><a class="header" href="#reward-composition">Reward composition</a></h2>
+<p>Isaac Lab’s <code>Episode_Reward/*</code> divides episode sums by the episode length in seconds,
+on top of the reward functions’ own normalization, which makes the values tiny. These
+tags use the per-episode term sums the agent actually received.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Tag</th><th>Definition</th></tr>
+</thead>
+<tbody>
+<tr><td>Reward_share/&lt;term&gt;_pct</td><td>Term’s summed episode reward ÷ sum of absolute term sums × 100 (signed)</td></tr>
+<tr><td>Episode_return_mean</td><td>Mean undiscounted episode return</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="files-and-caveats"><a class="header" href="#files-and-caveats">Files and caveats</a></h2>
+<p><code>navigation_episodes.jsonl</code> holds every completed episode with all fields above;
+TensorBoard events carry the <code>.navigation</code> suffix. The X axis counts steps since this
+process started; on checkpoint resume, windows, counters and the X axis restart.</p>
+<p>These are training statistics when running <code>train.py</code>, not held-out evaluation rates.
+Use <code>eval.py</code> with <code>--scenario-file</code> (see <a href="#periodic-obstacle-navigation-validation">Periodic validation</a>)
+for policy comparisons.</p>
+<p>Tests: <code>python tools/test_episode_metrics.py</code> (use the simulator Python).</p>
+<div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="top-down-rover-trajectory-recording"><a class="header" href="#top-down-rover-trajectory-recording">Top-down rover trajectory recording</a></h1>
+<p>Record a trained navigation policy without the streaming client:</p>
+<pre><code class="language-bash">docker exec -it -w /workspace/rlroverlab rover-lab-base /isaac-sim/python.sh \
+  examples/03_inference/eval.py --task AAURoverEnvDepth-v0 --num_envs 1 \
+  --checkpoint logs/skrl/rover_ppo_depth/Oct07_20-31-46_PPO/checkpoints/best_agent.pt \
+  --steps 800 --viz none --trajectory-dir outputs/my_rover_paths
+</code></pre>
+<p>Choose a fresh output directory each time. For several parallel rovers,
+<code>--trajectory-env-id N</code> selects which rover to record (default 0).
+Use the matching task/checkpoint for RGB or height-map policies.</p>
+<p>Outputs:</p>
+<ul>
+<li><code>index.html</code>: browser replay with episode selector, time slider, play speed and
+←/→ stepping (self-contained unless camera frames are recorded, see below).</li>
+<li><code>episode_000.png</code>, etc.: top-down path on terrain elevation and rock footprints.</li>
+<li><code>trajectory.csv</code>: world XYZ, yaw, world goal position/heading, step/time, terminal flag,
+the action applied and reward received at that step, and whether the camera frame is stale.</li>
+<li><code>trajectory.json</code>: separate episode traces, path lengths and termination reasons.</li>
+<li><code>metadata.json</code>: task, checkpoint and recording settings.</li>
+</ul>
+<p>Green marks the start, blue the path, red the endpoint/current heading, yellow the goal.
+Axes are world coordinates in metres. The raster is a terrain-height/rock map,
+not a camera render. Episodes ending at the recording limit are labelled
+<code>evaluation_stopped</code>, not a success or failure. Initial/post-reset poses and final
+pre-reset poses are included. Reset teleports never contribute to path length.</p>
+<p>Open the HTML locally after downloading it through VS Code, or serve the output
+folder with <code>python3 -m http.server 8010 --bind 127.0.0.1 --directory outputs/my_rover_paths</code>
+on the remote host and forward port 8010. No external JavaScript/CDN is required.</p>
+<p>This is an evaluation instrument, not a modification to policy observations or rewards.
+It depends on Isaac Lab’s <code>_reset_idx</code> hook and the rover terrain manager’s private
+height-map attributes. Recheck it when upgrading Isaac Lab or changing terrain types.</p>
+<p>Tests: <code>docker exec -w /workspace/rlroverlab rover-lab-base /isaac-sim/python.sh tools/test_trajectory.py</code>.</p>
+<h2 id="camera-frames-next-to-the-path"><a class="header" href="#camera-frames-next-to-the-path">Camera frames next to the path</a></h2>
+<p>Add <code>--trajectory-frames</code> to also save, at every recorded step, what the rover’s
+onboard camera saw:</p>
+<pre><code class="language-bash">docker exec -it -w /workspace/rlroverlab rover-lab-base /isaac-sim/python.sh \
+  examples/03_inference/eval.py --task AAURoverEnvDepthObstacle-v0 --num_envs 4 \
+  --checkpoint &lt;run&gt;/checkpoints/agent_80000.pt --steps 500 --viz none --enable_cameras \
+  --trajectory-dir outputs/NEW_DIRECTORY --trajectory-all --trajectory-frames
+</code></pre>
+<p>The replay then shows, beside the map, for the slider’s step:</p>
+<ul>
+<li><strong>Depth: policy observation</strong>: exactly the depth input the policy receives,
+computed with the task’s own <code>depth</code> observation term (normalised 0–10 m, no hit
+= 10 m, own-body box blanked on the isolated tasks; the box is outlined). Colours:
+dark = near, bright = far. Tasks without a depth observation show the sensor
+depth over 0–10 m instead.</li>
+<li><strong>RGB</strong>: the same onboard camera. Recording turns RGB rendering on for the camera;
+the policy’s inputs are unchanged.</li>
+<li>The camera’s horizontal field of view and 10 m depth range as a wedge on the map,
+plus position, heading, distance and heading error to the goal, the action
+applied and the reward at that step.</li>
+</ul>
+<p>Frames are 64×64 PNGs in <code>frames/</code>, shown enlarged with square pixels. <code>index.html</code>
+loads them by relative path, so keep it next to <code>frames/</code> (serve or download the whole
+rover folder). Size: about 7–8 MB per rover per 500 steps; <code>--trajectory-all</code> with many
+rovers multiplies that.</p>
+<p>Point 0 of every episode is flagged <strong>stale</strong>: Isaac Lab does not re-render cameras
+after a reset (<code>num_rerenders_on_reset = 0</code> in these tasks), so the first image of an
+episode is the previous episode’s final view, taken elsewhere on the map. It is
+pixel-identical to the previous episode’s terminal frame. The policy’s first action of
+each episode is chosen from that image. This is how the environment behaves, not a
+recording artefact.</p>
+<p>Goal debug markers are visible in RGB (a red sphere), though not in depth.</p>
+<h2 id="per-run-trajectory-folders-for-checkpoints"><a class="header" href="#per-run-trajectory-folders-for-checkpoints">Per-run trajectory folders for checkpoints</a></h2>
+<p><code>examples/03_inference/record_trajectories.py</code> records, for a finished training run, one full
+episode per selected route and checkpoint, with camera frames, into the run’s own folder:</p>
+<pre><code class="language-text">logs/skrl/&lt;experiment&gt;/&lt;run&gt;/trajectories/
+  index.html                               gallery of every recorded trajectory
+  &lt;checkpoint&gt;/training/route_&lt;pair&gt;/      training route, actions sampled as in training
+  &lt;checkpoint&gt;/validation/route_&lt;index&gt;/   validation route, deterministic as in validation
+    episode_000_summary.png                map + depth/RGB snapshots on one screen
+    index.html                             step-by-step replay (keep next to frames/)
+    frames/, trajectory.csv, trajectory.json, episode_000.png, metadata.json
+</code></pre>
+<pre><code class="language-bash">docker exec -it -w /workspace/rlroverlab rover-lab-base /isaac-sim/python.sh \
+  examples/03_inference/record_trajectories.py \
+  --run-dir logs/skrl/rover_ppo_depth_obstacle_shaped_isolated/Oct14_18-44-01_PPO \
+  --checkpoints agent_5000.pt,agent_10000.pt,best_validation_agent.pt \
+  --training-routes 42,435 --validation-routes 0,3 --viz none
+</code></pre>
+<ul>
+<li><code>--checkpoints</code> defaults to every <code>agent_*.pt</code> plus <code>best_validation_agent.pt</code>.</li>
+<li>Training routes are pair ids 0–511 from the run’s training bank (regenerated identically);
+the default is one id chosen with <code>--seed</code>. Validation routes index the run’s
+<code>validation_scenarios.npz</code> (the routes periodic validation uses).</li>
+<li>The task is inferred from the run’s experiment folder; pass <code>--task</code> to override.</li>
+<li>Start yaw and goal heading are fixed per route (seeded for training routes, from the
+scenario file for validation routes), so checkpoints are compared on identical starts.</li>
+<li>Each rover’s first complete episode is kept. All routes for one checkpoint run in one
+simulation; several checkpoints reuse it. Re-recording a route replaces its folder.</li>
+</ul>
+<p>The summary image places numbered markers on the map (with the heading as an arrow) at
+evenly spaced times, skipping the stale first frame and always including the last, and
+shows the depth (policy input) and RGB frames taken at each marker, labelled with time and
+distance to the goal. Snapshots are evenly spaced in time, so markers bunch up where the
+rover stalls.</p>
+<p>These are fresh rollouts of saved checkpoints, not the episodes that happened during
+training; physics is not perfectly deterministic, so a rerun can differ slightly.</p>
+<h2 id="multiple-parallel-rovers"><a class="header" href="#multiple-parallel-rovers">Multiple parallel rovers</a></h2>
+<p>Add <code>--trajectory-all</code> and set <code>--num_envs 4</code> (or another desired count).
+The output root contains <code>parallel_overview.png</code> and a gallery <code>index.html</code>.
+Each <code>rover_NNN/</code> folder contains the usual CSV, JSON, per-episode plots and replay.
+The overview draws each episode separately, so reset teleports are not connected.
+It combines routes over time; it is not a synchronized instantaneous snapshot.</p>
+<h2 id="replaying-reserved-validation-routes"><a class="header" href="#replaying-reserved-validation-routes">Replaying reserved validation routes</a></h2>
+<p>Pass <code>--scenario-file &lt;run&gt;/validation_scenarios.npz</code> and optionally
+<code>--scenario-indices 0,8,16,24,32,40,48,56</code> with <code>--num_envs 8</code>.
+The NPZ contains <code>pairs</code>, <code>yaws</code>, and <code>goal_heading_fractions</code>. Each rover
+restarts on its selected scenario. Use the matching obstacle task and terrain.
+Default evaluation uses deterministic mean actions, as in periodic validation.
+<code>--stochastic-evaluation</code> samples policy actions as during training, with
+learning still disabled. Metadata records the scenario selection and action mode.</p>
+<p>These are fresh checkpoint rollouts. Episode statistics alone cannot reconstruct
+historical trajectories; exact historical paths require recording during training.</p>
+<div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="mapless-navigation"><a class="header" href="#mapless-navigation">Mapless Navigation</a></h1>
+<p>In this task we teach an agent to autonomously navigate to target locations using local terrain information. Below we present the rewards, neural network, and terrain environment used for this task.</p>
+<h2 id="rewards"><a class="header" href="#rewards">Rewards</a></h2>
+<p>For the rover to actually learn to move, it needs some kind of indication of whether an executed action helps to accomplish the goal or not. Therefore, a set of reward functions has been implemented, evaluating if the rover moved in the right direction or if the action was beneficial in another way, e.g., to avoid a collision. For each reward function, there is a weight that defines how much influence the individual reward function has on the total reward. The weights are defined in the table below.</p>
+<div align="center">
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Reward Function</th><th>Weight</th></tr>
+</thead>
+<tbody>
+<tr><td>Relative distance</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td></tr>
+<tr><td>Heading constraint</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td></tr>
+<tr><td>Collision penalty</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td></tr>
+<tr><td>Velocity constraint</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td></tr>
+<tr><td>Oscillation constraint</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<h4 id="relative-distance-reward"><a class="header" href="#relative-distance-reward">Relative distance reward</a></h4>
+<p>To motivate the agent to move towards the goal, the following reward function is created:
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0436em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">d</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span></span></span></span></span>
+where, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> is a non-negative number that will increase from a number close to zero towards 1, when the rover gets closer to the goal.</p>
+<h4 id="heading-constraint"><a class="header" href="#heading-constraint">Heading constraint</a></h4>
+<p>This reward describes the difference between the direction the rover is heading and the goal. If the heading difference is more than 90 degrees, the agent receives a penalty to prevent it from driving away from the goal. Through empirical testing the angle is set to ±115 degrees, because the rover may sometimes need to move around objects and therefore go backwards. The mentioned penalty is defined as:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">g</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">11</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∘</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">g</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">11</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∘</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">−</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">g</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<p>where <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">g</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> is the angle between the goal location and rover heading.</p>
+<h4 id="collision-penalty"><a class="header" href="#collision-penalty">Collision penalty</a></h4>
+<p>If the rover collides with a rock it will receive a penalty for colliding as seen in the equation:
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord">−</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
+<h4 id="velocity-constraint"><a class="header" href="#velocity-constraint">Velocity constraint</a></h4>
+<p>To ensure that the rover is not driving backwards to the goal, a penalty for non-positive velocities is given, implemented as follows:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="mord mathnormal mtight">in</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="mord mathnormal mtight">in</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">−</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="mord mathnormal mtight">in</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<p>where <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="mord mathnormal mtight">in</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> is the linear velocity of the rover.</p>
+<h4 id="oscillation-constraint"><a class="header" href="#oscillation-constraint">Oscillation constraint</a></h4>
+<p>To smooth the output of the neural network, a penalty is implemented to discourage sudden changes by comparing the current action to the previous action:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.0788em;vertical-align:-1.2777em;"></span><span class="mord">−</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8011em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1502em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p>where <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> is the action <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> at time <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span>.</p>
+<h4 id="total-reward"><a class="header" href="#total-reward">Total reward</a></h4>
+<p>At each time step, the total reward is calculated as the sum of the outputs of all presented reward functions:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
+<h2 id="neural-network"><a class="header" href="#neural-network">Neural Network</a></h2>
+<p>As training is performed using an on-policy method, the policy <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> is modeled using a Gaussian model. The network architecture is designed to generate a latent representations of the terrain in close proximity to the rover denoted <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0197em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>. This is defined as</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0197em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0936em;vertical-align:-0.25em;"></span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8436em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span></span></span></span></span></p>
+<p>where <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span> are encoders for the terrain input. The encoder consist of two linear layers of size <code>[60, 20]</code> and utilize LeakyReLU as the activation function. A multilayer perceptron is then applied to the latent representation and the proprioceptive input as</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0323em;vertical-align:-0.25em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal">lp</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7823em;"><span style="top:-2.4542em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span><span style="top:-3.1809em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2458em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0197em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span></span></span></span></span></p>
+<p>where <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> refers to the actions and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal">lp</span></span></span></span> is a multilayer perceptron with three linear layers of size <code>[512, 256, 128]</code> and LeakyReLU as the activation function. The network architecture is visualized below.</p>
+<div align="center">
+    <img src="_imgs/CNN.png" width="100%" alt="Actor">
+</div>
+
+<h2 id="environment"><a class="header" href="#environment">Environment</a></h2>
+<p>Below the environment used in this task in shown, it features a 200m x 200m map with obstacles.</p>
+<div align="center">
+    <img src="_imgs/environment.png" width="100%" alt="Env">
+</div>
+
+<h1 id="tube-grasping"><a class="header" href="#tube-grasping">Tube Grasping</a></h1>
+<div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="dataset-recordings"><a class="header" href="#dataset-recordings">Dataset Recordings</a></h1>
+<p>RLRoverLab records datasets from <code>examples/03_inference/eval.py</code> when
+<code>--dataset_name</code> is set. Files are written to
+<code>&lt;dataset_dir&gt;/&lt;dataset_name&gt;.hdf5</code> on environment close.</p>
+<pre><code class="language-bash">python examples/03_inference/eval.py \
+  --task AAURoverEnvRGBDRawWVGA-v0 \
+  --num_envs 1 \
+  --steps 1000 \
+  --enable_cameras \
+  --dataset_dir ./datasets \
+  --dataset_name rover_wvga_expert_1000 \
+  --dataset_type RL_COMPRESSED
+</code></pre>
+<h2 id="recorder-types"><a class="header" href="#recorder-types">Recorder Types</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><code>--dataset_type</code></th><th>Format</th><th>Use when</th></tr>
+</thead>
+<tbody>
+<tr><td><code>RL</code></td><td>Legacy Isaac Lab HDF5, robomimic-style layout</td><td>A loader expects <code>/data/demo_*/obs</code>, <code>/data/demo_*/next_obs</code>, actions, rewards, and dones.</td></tr>
+<tr><td><code>IL</code></td><td>Legacy Isaac Lab HDF5, robomimic-style layout</td><td>Only observations and actions are needed.</td></tr>
+<tr><td><code>RL_COMPRESSED</code></td><td>Optimized RLRoverLab RGB-D schema</td><td>RGB-D storage size and random-access offline loading matter more than direct robomimic layout compatibility.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="legacy-hdf5"><a class="header" href="#legacy-hdf5">Legacy HDF5</a></h2>
+<p><code>RL</code> and <code>IL</code> use Isaac Lab’s default HDF5 dataset writer. The layout follows
+the robomimic convention of storing demonstrations under <code>/data/demo_N</code>.
+Current robomimic training compatibility still depends on the loader,
+environment metadata, and observation keys used by the training config.</p>
+<p>For <code>RL</code>, each episode contains:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Path</th><th>Contents</th></tr>
+</thead>
+<tbody>
+<tr><td><code>/data</code></td><td>Root data group. Attribute <code>total</code> is the total transition count; <code>env_args</code> stores environment metadata as JSON.</td></tr>
+<tr><td><code>/data/demo_N</code></td><td>One recorded episode. Attributes include <code>num_samples</code> and optional <code>seed</code> and <code>success</code>.</td></tr>
+<tr><td><code>/data/demo_N/actions</code></td><td>Action tensor for each transition.</td></tr>
+<tr><td><code>/data/demo_N/rewards</code></td><td>Reward tensor for each transition.</td></tr>
+<tr><td><code>/data/demo_N/dones</code></td><td>Done flags for each transition.</td></tr>
+<tr><td><code>/data/demo_N/obs/...</code></td><td>Observation at time <code>t</code>.</td></tr>
+<tr><td><code>/data/demo_N/next_obs/...</code></td><td>Observation after the action, at time <code>t + 1</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p><code>IL</code> uses the same episode layout but records only <code>actions</code> and <code>obs</code>.
+Datasets are gzip-compressed by HDF5. This format is simple and compatible with
+many robomimic-style loaders, but RGB-D trajectories are large because
+<code>next_obs</code> physically duplicates the next observation tree.</p>
+<p>Use it with:</p>
+<pre><code class="language-bash">python examples/03_inference/eval.py \
+  --task AAURoverEnvRGBDRawWVGA-v0 \
+  --num_envs 1 \
+  --steps 1000 \
+  --enable_cameras \
+  --dataset_dir ./datasets \
+  --dataset_name rover_wvga_legacy_1000 \
+  --dataset_type RL
+</code></pre>
+<h2 id="optimized-rgb-d-hdf5"><a class="header" href="#optimized-rgb-d-hdf5">Optimized RGB-D HDF5</a></h2>
+<p><code>RL_COMPRESSED</code> writes RLRoverLab’s optimized RGB-D HDF5 schema. It stores RGB
+and depth observations once in an indexed timeline instead of duplicating a
+physical <code>next_obs</code> tree.</p>
+<p>Use it when RGB-D storage size and random-access offline loading matter more
+than direct robomimic layout compatibility. The full dataloader contract is in
+<a href="#optimized-rgb-d-hdf5-1">Optimized RGB-D HDF5</a>.</p>
+<p>Record an optimized RGB-D dataset with:</p>
+<pre><code class="language-bash">python examples/03_inference/eval.py \
+  --task AAURoverEnvRGBDRawWVGA-v0 \
+  --num_envs 1 \
+  --steps 1000 \
+  --enable_cameras \
+  --dataset_dir ./datasets \
+  --dataset_name rover_wvga_compressed_1000 \
+  --dataset_type RL_COMPRESSED
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="optimized-rgb-d-hdf5-1"><a class="header" href="#optimized-rgb-d-hdf5-1">Optimized RGB-D HDF5</a></h1>
+<p><code>--dataset_type RL_COMPRESSED</code> writes RLRoverLab’s optimized RGB-D schema:
+<code>rlroverlab.offline_rgbd_v2</code> with <code>format_version = 2</code>. It is designed for
+offline RGB-D dataloaders, not Isaac Lab episode replay or direct robomimic
+layout consumption.</p>
+<p>The key idea is simple: for an episode with <code>T</code> actions, the file stores
+<code>T + 1</code> observations once in a single observation timeline. A transition stores
+the action, reward, done flags, and two integer indices: one pointing to
+<code>obs_t</code>, and one pointing to <code>obs_{t+1}</code>. Therefore the file has no physical
+<code>next_obs</code> group.</p>
+<h2 id="file-attributes"><a class="header" href="#file-attributes">File Attributes</a></h2>
+<p>Only a few attributes are needed to load samples. The others are metadata that
+make the file easier to inspect and validate.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Attribute</th><th>Expected value or meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>schema_name</code></td><td>Must be <code>rlroverlab.offline_rgbd_v2</code>.</td></tr>
+<tr><td><code>format_version</code></td><td>Must be <code>2</code> for this document.</td></tr>
+<tr><td><code>writer_status</code></td><td>Must be <code>complete</code>; incomplete or failed files should not be used for training.</td></tr>
+<tr><td><code>recommended_rgb_scale</code></td><td>Scale applied by the loader after RGB decode. Default is <code>1 / 255</code>.</td></tr>
+<tr><td><code>recommended_depth_scale_m</code></td><td>Scale applied by the loader after depth decode. Default is <code>0.001</code> m per integer unit.</td></tr>
+<tr><td><code>depth_invalid_sentinel</code></td><td>Invalid depth value after decode. Default is <code>0</code>.</td></tr>
+<tr><td><code>total_transitions</code></td><td>Convenience count. It should match <code>len(/transitions/actions)</code>.</td></tr>
+<tr><td><code>total_observations</code></td><td>Convenience count. It should match <code>len(/observations/rgb_jpeg)</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Attributes such as <code>zero_structural_duplication</code>, <code>total_episodes</code>,
+<code>camera_width</code>, <code>camera_height</code>, <code>camera_channels</code>, <code>depth_min_m</code>,
+<code>depth_max_m</code>, codec names, source names, and JPEG quality are useful for
+inspection, but a loader can derive or ignore them.</p>
+<h2 id="groups"><a class="header" href="#groups">Groups</a></h2>
+<p>The optimized file has three data groups that matter to a loader:
+<code>/observations</code>, <code>/transitions</code>, and <code>/index</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Group</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td><code>/observations</code></td><td>Stores every observation once. Visual observations are compressed byte arrays; non-visual observations are numeric timelines.</td></tr>
+<tr><td><code>/transitions</code></td><td>Stores transition-level values such as actions, rewards, and done flags.</td></tr>
+<tr><td><code>/index</code></td><td>Connects transition rows to observation rows and, for sequence loaders, to episode boundaries.</td></tr>
+</tbody>
+</table>
+</div>
+<p><code>/episodes</code> and <code>/data</code> are metadata groups. They are useful for inspection and
+environment metadata, but they are not needed to reconstruct training samples.</p>
+<h2 id="observations-group"><a class="header" href="#observations-group">Observations Group</a></h2>
+<p><code>/observations</code> has one row per observation timestep. For each episode with <code>T</code>
+actions, this group receives <code>T + 1</code> rows: the initial observation and one
+post-action observation for each transition.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Path</th><th>Contents</th></tr>
+</thead>
+<tbody>
+<tr><td><code>/observations/rgb_jpeg</code></td><td>Shape <code>(num_observations,)</code>. Each row is a variable-length <code>uint8</code> array containing one JPEG frame. Decode to RGB <code>uint8</code> with shape <code>(H, W, 3)</code>.</td></tr>
+<tr><td><code>/observations/depth_jp2</code></td><td>Shape <code>(num_observations,)</code>. Each row is a variable-length <code>uint8</code> array containing one JPEG2000 depth image. Decode to single-channel <code>uint16</code> depth in millimeters.</td></tr>
+<tr><td><code>/observations/state/...</code></td><td>Optional numeric observation values. Every leaf dataset has length <code>num_observations</code>. Keys are task-dependent; common rover keys include <code>angle_diff</code>, <code>distance</code>, and <code>heading</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>RGB and depth rows with the same observation index belong to the same timestep.
+State rows, when present, use the same indexing.</p>
+<h2 id="transitions-group"><a class="header" href="#transitions-group">Transitions Group</a></h2>
+<p><code>/transitions</code> has one row per action step. A minimal offline RL transition uses
+<code>actions</code>, <code>rewards</code>, and <code>dones</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Path</th><th>Contents</th></tr>
+</thead>
+<tbody>
+<tr><td><code>/transitions/actions</code></td><td>Action tensor. First dimension is <code>num_transitions</code>; remaining dimensions are the action shape.</td></tr>
+<tr><td><code>/transitions/rewards</code></td><td>Reward tensor. First dimension is <code>num_transitions</code>.</td></tr>
+<tr><td><code>/transitions/dones</code></td><td>Boolean episode-boundary flag for each transition.</td></tr>
+<tr><td><code>/transitions/timeouts</code></td><td>Optional boolean flag for time-limit truncations.</td></tr>
+<tr><td><code>/transitions/terminals</code></td><td>Optional boolean flag for true terminal states. If <code>timeouts</code> is present, this can be derived as <code>dones &amp; ~timeouts</code>.</td></tr>
+<tr><td><code>/transitions/extra/...</code></td><td>Optional numeric transition data. Every leaf dataset has length <code>num_transitions</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>For the simplest loader, <code>dones</code> is enough. <code>timeouts</code> and <code>terminals</code> are kept
+to support offline RL algorithms that distinguish real terminal states from
+time-limit truncations.</p>
+<h2 id="index-group"><a class="header" href="#index-group">Index Group</a></h2>
+<p><code>/index</code> is what replaces a physical <code>next_obs</code> group. It maps each transition
+row to the observation row for <code>obs_t</code> and <code>obs_{t+1}</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Path</th><th>Contents</th></tr>
+</thead>
+<tbody>
+<tr><td><code>/index/obs_index</code></td><td><code>int64</code>, shape <code>(num_transitions,)</code>. Observation row for <code>obs_t</code>.</td></tr>
+<tr><td><code>/index/next_obs_index</code></td><td><code>int64</code>, shape <code>(num_transitions,)</code>. Observation row for <code>obs_{t+1}</code>. In the current writer this is always <code>obs_index + 1</code>.</td></tr>
+<tr><td><code>/index/episode_lengths</code></td><td><code>int64</code>, shape <code>(num_episodes,)</code>. Optional for random transition loading, required for episode-aware sequence sampling.</td></tr>
+<tr><td><code>/index/obs_offsets</code></td><td><code>int64</code>, shape <code>(num_episodes,)</code>. First observation row for each episode. Required for sequence loading.</td></tr>
+<tr><td><code>/index/transition_offsets</code></td><td><code>int64</code>, shape <code>(num_episodes,)</code>. First transition row for each episode. Required for sequence loading.</td></tr>
+<tr><td><code>/index/episode_id</code></td><td>Optional per-transition episode id. Derivable from <code>episode_lengths</code> and <code>transition_offsets</code>.</td></tr>
+<tr><td><code>/index/episode_transition_index</code></td><td>Optional local timestep inside each episode. Derivable from <code>transition_offsets</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>For a random transition dataloader, only <code>obs_index</code> and <code>next_obs_index</code> are
+strictly needed. Episode offsets and lengths are needed when sampling contiguous
+sequences, splitting by episode, or doing frame stacking without crossing
+episode boundaries.</p>
+<h2 id="index-invariants"><a class="header" href="#index-invariants">Index Invariants</a></h2>
+<p>For episode <code>e</code>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Quantity</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>T = /index/episode_lengths[e]</code></td><td>Number of transitions in episode <code>e</code>.</td></tr>
+<tr><td><code>o0 = /index/obs_offsets[e]</code></td><td>Start of the episode’s observation timeline.</td></tr>
+<tr><td><code>t0 = /index/transition_offsets[e]</code></td><td>Start of the episode’s transition rows.</td></tr>
+<tr><td>Observation rows</td><td><code>o0, o0 + 1, ..., o0 + T</code>. There are <code>T + 1</code> rows.</td></tr>
+<tr><td>Transition rows</td><td><code>t0, t0 + 1, ..., t0 + T - 1</code>. There are <code>T</code> rows.</td></tr>
+</tbody>
+</table>
+</div>
+<p>For global transition row <code>i</code>, a loader reconstructs the transition as:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Field</th><th>Read from</th></tr>
+</thead>
+<tbody>
+<tr><td><code>obs</code></td><td>Decode observation at <code>/index/obs_index[i]</code>.</td></tr>
+<tr><td><code>action</code></td><td><code>/transitions/actions[i]</code>.</td></tr>
+<tr><td><code>reward</code></td><td><code>/transitions/rewards[i]</code>.</td></tr>
+<tr><td><code>next_obs</code></td><td>Decode observation at <code>/index/next_obs_index[i]</code>.</td></tr>
+<tr><td><code>done</code></td><td><code>/transitions/dones[i]</code>. If absent in older files, use <code>terminals[i] or timeouts[i]</code>.</td></tr>
+<tr><td><code>terminal</code></td><td><code>/transitions/terminals[i]</code>.</td></tr>
+<tr><td><code>timeout</code></td><td><code>/transitions/timeouts[i]</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The writer validates that <code>next_obs_index[i] == obs_index[i] + 1</code> and that the
+next index never points past <code>total_observations</code>.</p>
+<h2 id="visual-decode-rules"><a class="header" href="#visual-decode-rules">Visual Decode Rules</a></h2>
+<p>RGB frames are stored as raw camera RGB values encoded as JPEG.</p>
+<ol>
+<li>Read <code>encoded = file["observations/rgb_jpeg"][obs_index]</code>.</li>
+<li>Convert the variable-length <code>uint8</code> array to bytes.</li>
+<li>Decode JPEG to <code>uint8</code>.</li>
+<li>Ensure channel order is RGB. Pillow returns RGB after <code>.convert("RGB")</code>; OpenCV returns BGR and must be converted with <code>[..., ::-1]</code>.</li>
+<li>Convert to <code>float32</code> and multiply by <code>recommended_rgb_scale</code> for training.</li>
+<li>Common tensor layout for PyTorch is channel-first <code>(3, H, W)</code>.</li>
+</ol>
+<p>Depth frames are metric camera depth values quantized before compression.</p>
+<ol>
+<li>Source depth is in meters.</li>
+<li>During recording, finite depths in <code>[depth_min_m, depth_max_m]</code> are rounded to millimeters and stored as <code>uint16</code>.</li>
+<li>Invalid, NaN, too-near, or too-far depth values are stored as <code>depth_invalid_sentinel</code>, normally <code>0</code>.</li>
+<li>Read <code>encoded = file["observations/depth_jp2"][obs_index]</code>.</li>
+<li>Decode JPEG2000 to a single-channel <code>uint16</code> image.</li>
+<li>Convert to <code>float32</code> meters with <code>depth_m = decoded_uint16 * recommended_depth_scale_m</code>.</li>
+<li>Preserve or mask <code>decoded_uint16 == depth_invalid_sentinel</code> as invalid. Do not treat <code>0</code> as a valid obstacle distance.</li>
+<li>Common tensor layout for PyTorch is <code>(1, H, W)</code>.</li>
+</ol>
+<p>JPEG2000 decode requires a library built with JPEG2000 support. Pillow with
+OpenJPEG works on CPU. CUDA loaders can use torchvision or nvJPEG for RGB JPEG
+and NVIDIA nvImageCodec or nvJPEG2000 for depth JP2.</p>
+<h2 id="reconstructing-samples"><a class="header" href="#reconstructing-samples">Reconstructing Samples</a></h2>
+<p>For global transition row <code>i</code>, read:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Sample field</th><th>Source</th></tr>
+</thead>
+<tbody>
+<tr><td><code>obs</code></td><td>Decode <code>/observations/...</code> at row <code>/index/obs_index[i]</code>.</td></tr>
+<tr><td><code>action</code></td><td><code>/transitions/actions[i]</code>.</td></tr>
+<tr><td><code>reward</code></td><td><code>/transitions/rewards[i]</code>.</td></tr>
+<tr><td><code>next_obs</code></td><td>Decode <code>/observations/...</code> at row <code>/index/next_obs_index[i]</code>.</td></tr>
+<tr><td><code>done</code></td><td><code>/transitions/dones[i]</code>.</td></tr>
+<tr><td><code>timeout</code></td><td><code>/transitions/timeouts[i]</code> if present.</td></tr>
+<tr><td><code>terminal</code></td><td><code>/transitions/terminals[i]</code> if present, otherwise <code>done and not timeout</code> when timeout is available.</td></tr>
+<tr><td><code>extra</code></td><td>Any matching row in <code>/transitions/extra/...</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The current writer validates that <code>next_obs_index[i] == obs_index[i] + 1</code> and
+that the next index never points past the observation timeline.</p>
+<p>For sequence loaders, select one episode <code>e</code>, choose a local start timestep
+<code>s</code>, then read transition rows
+<code>transition_offsets[e] + s : transition_offsets[e] + s + sequence_length</code> and
+observation rows <code>obs_offsets[e] + s : obs_offsets[e] + s + sequence_length</code>.
+The corresponding <code>next_obs</code> rows are the same observation rows shifted by one.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="addings-new-robots-or-assets"><a href="#addings-new-robots-or-assets" class="header">Addings new robots or assets</a></h1>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h2 id="adding-new-assets"><a class="header" href="#adding-new-assets">Adding new assets</a></h2>
+<p>To integrate a new robot asset into your project, please follow the steps outlined below. These steps ensure that the asset is correctly added and configured for use in Isaac Lab.</p>
+<h3 id="step-1-collect-the-asset"><a class="header" href="#step-1-collect-the-asset">Step 1: Collect the Asset</a></h3>
+<p>Begin by collecting the necessary asset within Isaac Sim. You do this by right clicking your robot USD file, and click collect as illustratred in the figure below.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="_imgs/collect_asset.png" alt="Collect"><span class="img-wrapper"><img src="_imgs/collect_asset.png" alt="Collect"></span></label></p>
+<p>You then type in the following options, select an output folder and click collect.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="_imgs/collect_asset2.png" alt="Collect2"><span class="img-wrapper"><img src="_imgs/collect_asset2.png" alt="Collect2"></span></label></p>
+<h3 id="step-2-add-the-asset-files"><a class="header" href="#step-2-add-the-asset-files">Step 2: Add the Asset Files</a></h3>
+<p>Once you have the asset, you need to add it to your project’s file structure. Specifically:</p>
+<ul>
+<li>
+<p>Navigate to <code>rover_envs/assets/robots/YOUR_ROBOT_NAME</code>.</p>
+</li>
+<li>
+<p>Add the Universal Scene Description (USD) file along with any related content (textures, metadata, etc.) to this directory.</p>
+<p>Make sure to replace <code>YOUR_ROBOT_NAME</code> with the actual name of your robot to maintain a clear and organized file structure.</p>
+</li>
+</ul>
+<h3 id="step-3-create-the-configuration-file"><a class="header" href="#step-3-create-the-configuration-file">Step 3: Create the Configuration File</a></h3>
+<p>For each robot asset, a configuration (cfg) file is required. This file specifies various parameters and settings for the robot:</p>
+<ul>
+<li>Create a new cfg file named <code>YOUR_ROBOT_NAME.cfg</code> in the same directory as your asset files (<code>rover_envs/assets/robots/YOUR_ROBOT_NAME</code>).</li>
+</ul>
+<h3 id="step-4-configure-the-robot"><a class="header" href="#step-4-configure-the-robot">Step 4: Configure the Robot</a></h3>
+<p>The final step involves configuring your robot asset using the newly created cfg file:</p>
+<ul>
+<li>Open <code>YOUR_ROBOT_NAME.cfg</code> and configure it as needed. You can refer to previous configuration files for examples of how to structure your settings. An example configuration file can be found here: <a href="https://github.com/abmoRobotics/RLRoverLab/blob/main/rover_envs/assets/robots/exomy.py">Exomy Example Configuration</a>.</li>
+</ul>
+<p>By following these steps, you can successfully add and configure a new robot asset and use the suite to train an agent or perform experiments.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="adding-a-new-task-1"><a href="#adding-a-new-task-1" class="header">Adding a new task</a></h1>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h2 id="adding-a-new-task"><a class="header" href="#adding-a-new-task">Adding a New Task</a></h2>
+<p>To incorporate a new task into your project, follow the steps outlined below. This guide ensures that your new task is properly set up and integrated within the existing project structure.</p>
+<h3 id="step-1-create-a-new-environment-folder"><a class="header" href="#step-1-create-a-new-environment-folder">Step 1: Create a New Environment Folder</a></h3>
+<ul>
+<li>Within the <code>rover_envs/envs</code> directory, create a new folder named after your task (<code>TASK_FOLDER</code>). This folder will house all the necessary configuration files for your new task.</li>
+</ul>
+<h3 id="step-2-create-the-task-configuration-file"><a class="header" href="#step-2-create-the-task-configuration-file">Step 2: Create the Task Configuration File</a></h3>
+<ul>
+<li>Inside <code>TASK_FOLDER</code>, create a configuration file named <code>TASK_env_cfg.py</code>, substituting <code>TASK</code> with the name of your task. This file will define the task’s configuration.</li>
+</ul>
+<h3 id="step-3-define-the-mdps"><a class="header" href="#step-3-define-the-mdps">Step 3: Define the MDPs</a></h3>
+<ul>
+<li>
+<p>In <code>TASK_env_cfg.py</code>, you’ll define the configurations for actions, observations, terminations, commands, and, optionally, randomizations that make up your task’s Markov Decision Process (MDP).</p>
+<p>You can refer to the <a href="https://github.com/abmoRobotics/RLRoverLab/blob/main/rover_envs/envs/navigation/rover_env_cfg.py">Navigation Task example</a> for guidance on how to structure this file.</p>
+</li>
+</ul>
+<h3 id="step-4-set-up-the-robot-folder"><a class="header" href="#step-4-set-up-the-robot-folder">Step 4: Set Up the Robot Folder</a></h3>
+<ul>
+<li>
+<p>Within <code>rover_envs/envs/TASK_FOLDER</code>, create a new folder named <code>robots/ROBOT_NAME</code>, replacing <code>ROBOT_NAME</code> with the name of the robot used in the task.</p>
+<p>In this folder, create two files: <code>__init__.py</code> and <code>env_cfg.py</code>.</p>
+</li>
+</ul>
+<h3 id="step-5-configure-env_cfgpy"><a class="header" href="#step-5-configure-env_cfgpy">Step 5: Configure <code>env_cfg.py</code></a></h3>
+<ul>
+<li>The <code>env_cfg.py</code> file customizes <code>TASK_env_cfg.py</code> for a specific robot. At a minimum, it should contain the following Python code:</li>
+</ul>
+<pre><code class="language-python">from rover_envs.assets.robots.YOUR_ROBOT import YOUR_ROBOT_CFG
+from rover_envs.envs.YOUR_TASK.TASK_env_cfg.py import TaskEnvCfg
+
+@configclass
+class TaskEnvCfg(TaskEnvCfg):
+
+    def __post_init__(self):
+        super().__post_init__()
+
+        # Define robot
+        self.scene.robot = YOUR_ROBOT_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
+</code></pre>
+<p>Make sure to replace YOUR_ROBOT and YOUR_TASK with the appropriate robot and task names</p>
+<h3 id="step-6-configure-__init__py"><a class="header" href="#step-6-configure-__init__py">Step 6: Configure <code>__init__.py</code></a></h3>
+<p>This file registers the environment with the OPENAI gym library. Include at least the following code.</p>
+<pre><code class="language-python">import os
+import gymnasium as gym
+from . import env_cfg
+
+gym.register(
+    id="TASK_NAME-v0",
+    entry_point='isaaclab.envs:ManagerBasedRLEnv',
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": env_cfg.TaskEnvCfg,
+        "best_model_path": f"{os.path.dirname(__file__)}/policies/best_agent.pt", # This is optional
+    }
+)
+
+</code></pre>
+<h3 id="step-7-running-the-task"><a class="header" href="#step-7-running-the-task">Step 7: Running the Task</a></h3>
+<p>With everything set up, you can now run the task as follows:</p>
+<pre><code class="language-python"># Run training policy
+cd examples/02_train
+python train.py --task="TASK_NAME-v0" --num_envs=128
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="benchmarks"><a href="#benchmarks" class="header">Benchmarks</a></h1>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<p>Benchmarks will be available soon. Stay tuned!</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            MathJax.Hub.Register.StartupHook('End', function() {
+                window.setTimeout(window.print, 100);
+            });
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>
